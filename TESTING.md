@@ -1,6 +1,6 @@
 # TESTING.md — 実機確認のチェックリスト
 
-パソコンのブラウザと、iPhone（Safari、ホーム画面に追加したアプリ）で確かめる。iPhone で確かめるには、公開するか、同じネットワークのパソコンで `python tools/serve.py` を動かす（その場合 Service Worker は https でないと動かないので、オフラインの確認は公開後に行う）。
+パソコンのブラウザと、iPhone（Safari、ホーム画面に追加したアプリ）で確かめる。iPhone では、公開URL（https://trendgoing-stack.github.io/genai-manabi/）を開いて確かめる。
 
 結果は、項目の頭に ○／× を書き、× は起きたことを1行で添える。
 

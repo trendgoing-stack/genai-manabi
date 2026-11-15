@@ -61,12 +61,12 @@
 | 3d | 全節・全問・用語集の照合（別のエージェント）と、指摘の反映（8節） | 実施済み（2026-11-15） |
 | 3e | やってみよう（チャットで試す課題）を入れるか判断 | 未着手 |
 | 4 | アイコン、README・CONTENT・HANDOFF・TESTING、git リポジトリ | 実施済み（2026-11-15） |
-| 5 | 実機確認（TESTING.md）、公開（GitHub Pages） | 未着手（ユーザーの確認・判断待ち） |
+| 5 | 公開（GitHub Pages：https://trendgoing-stack.github.io/genai-manabi/） | 実施済み（2026-11-15） |
+| 6 | 実機確認（TESTING.md） | 未着手（ユーザーの確認待ち） |
 
 ## 4. まだやっていないこと
 
 - 実機（iPhone）での確認、Service Worker を有効にした動作（`?sw=1`）
-- 公開（GitHub のリポジトリと GitHub Pages）
 
 ## 5. 確認していただきたい点
 

@@ -11,7 +11,9 @@
 | 別のエージェントによる照合と、指摘の反映 | 完了（全57節が doc-verified） |
 | 仕上げ（アイコン、文書、git リポジトリ） | 完了 |
 | 実機確認（TESTING.md） | **未実施（ユーザーの確認待ち）** |
-| 公開（GitHub のリポジトリと GitHub Pages） | **未実施（ユーザーの判断待ち）** |
+| 公開（GitHub のリポジトリと GitHub Pages） | 完了（2026-11-15） |
+
+- リポジトリ：https://github.com/trendgoing-stack/genai-manabi （公開・main）。GitHub Pages：https://trendgoing-stack.github.io/genai-manabi/
 
 ## 1. できているもの
 
@@ -23,7 +25,7 @@
 ## 2. 次の作業
 
 1. ユーザーの実機確認（TESTING.md）の結果を反映する
-2. 公開するかどうか、ユーザーが決める。公開するなら、GitHub に公開リポジトリを作って `main` を push し、Settings → Pages で `main`・`/ (root)` を選ぶ。README の「公開URL」を書き換える
+2. 公開後の確認（TESTING.md の6節：ホーム画面に追加、オフライン、更新バナー）
 3. 照合で見送ったもの（PLAN.md の8節）
    - s13-03：声のなりすましについて、公的機関の注意喚起を出典に足す
    - 第14章：「AI事業者ガイドライン」のページは、検査のエージェントからは開けなかった。開ける環境で、内容と照合する
@@ -35,7 +37,7 @@
 ## 3. 作業上の注意
 
 - **データやコードを変えたら、`data/meta.json` の `dataVersion` と `sw.js` の `VERSION` を同じ値で上げる**（現在 2026.11.15-7）。JS・CSS を足したら `APP_SHELL` にも足す
-- `node tools/validate.mjs` を通してからコミットする
+- `node tools/validate.mjs` を通してからコミット・push する
 - 一時ファイルは `work/`（git に含めない）
 - 開発用サーバー：`.claude/launch.json` の `static`（`python tools/serve.py 8767`）。`.claude/` は git に含めない
 - **ファイルに個人のパスやユーザー名を書かない**
