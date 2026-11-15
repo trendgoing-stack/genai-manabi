@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "k02",
+  "questions": [
+    {
+      "id": "k02-01-q1",
+      "sectionId": "k02-01",
+      "question": "LLM における「トークン」の説明として、適切なものはどれか。",
+      "choices": [
+        "文章を句点で区切った、1つの文のこと",
+        "必ず1つの単語と一致する、文章の単位",
+        "モデルの中にある、調整できる数値のこと",
+        "モデルが文章を扱うときの単位で、単語やその一部などになる"
+      ],
+      "answer": 3,
+      "explanation": "トークンは、モデルが文章を扱う単位です。単語と一致するとは限らず、単語の一部や1文字になることもあります。モデルの中の調整できる数値は、パラメータです。",
+      "sources": [
+        {
+          "title": "Hugging Face LLM Course：Tokenizers（英語）",
+          "url": "https://huggingface.co/learn/llm-course/chapter2/4"
+        }
+      ]
+    },
+    {
+      "id": "k02-01-q2",
+      "sectionId": "k02-01",
+      "question": "文章がモデルに入力されるときの形として、適切なものはどれか。",
+      "choices": [
+        "トークンに対応する番号（ID）の列",
+        "文字の形を写した画像",
+        "文法の規則に従って作った構文の木",
+        "単語の意味を説明した文章"
+      ],
+      "answer": 0,
+      "explanation": "文章はトークンに分けられ、それぞれが番号（ID）に置き換えられます。モデルが受け取るのは、この番号の列です。",
+      "sources": [
+        {
+          "title": "Hugging Face LLM Course：Tokenizers（英語）",
+          "url": "https://huggingface.co/learn/llm-course/chapter2/4"
+        }
+      ]
+    },
+    {
+      "id": "k02-02-q1",
+      "sectionId": "k02-02",
+      "question": "トークナイザーの語彙の作り方（BPE の考え方）として、適切なものはどれか。",
+      "choices": [
+        "辞書に載っている単語を、人が1つずつ登録する",
+        "文章を、必ず1文字ずつに分けて登録する",
+        "よく隣り合う並びを1つにまとめる操作を、くり返す",
+        "利用者が入力した言葉を、その場で登録していく"
+      ],
+      "answer": 2,
+      "explanation": "BPE では、小さな単位から始めて、大量の文章の中でよく隣り合う2つの並びを1つにまとめる操作をくり返し、語彙を作ります。よく使われる言葉ほど、長い1つのトークンになります。",
+      "sources": [
+        {
+          "title": "Hugging Face LLM Course：Byte-Pair Encoding tokenization（英語）",
+          "url": "https://huggingface.co/learn/llm-course/chapter6/5"
+        }
+      ]
+    },
+    {
+      "id": "k02-02-q2",
+      "sectionId": "k02-02",
+      "question": "語彙に無い、めずらしい言葉が入力されたとき、トークナイザーはどうするか。",
+      "choices": [
+        "エラーを出して、処理を止める",
+        "より小さな部品のトークンに分けて表す",
+        "その言葉を読み飛ばして、残りだけを処理する",
+        "意味の近い別の言葉に置き換える"
+      ],
+      "answer": 1,
+      "explanation": "単語の部品（サブワード）で分ける方法では、語彙に無い言葉は、より小さな部品の並びとして表します。バイトから始める方式なら、どんな文章でも扱えます。",
+      "sources": [
+        {
+          "title": "Hugging Face LLM Course：Byte-Pair Encoding tokenization（英語）",
+          "url": "https://huggingface.co/learn/llm-course/chapter6/5"
+        }
+      ]
+    },
+    {
+      "id": "k02-03-q1",
+      "sectionId": "k02-03",
+      "question": "LLM が、次のトークンを決める直前に出しているものはどれか。",
+      "choices": [
+        "正しいと判定した、ただ1つのトークン",
+        "入力された文章を要約した、短い文章",
+        "学習データの中で、入力と一致した文章の場所",
+        "語彙のすべてのトークンについての、次に来る確率の一覧"
+      ],
+      "answer": 3,
+      "explanation": "モデルは、語彙のすべてのトークンに点数を付け、それを確率に直した一覧（確率分布）を出します。どれを出力するかは、そのあとの選ぶ段階で決まります。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Introduction to Large Language Models（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm"
+        },
+        {
+          "title": "Hugging Face Blog：How to generate text（英語）",
+          "url": "https://huggingface.co/blog/how-to-generate"
+        }
+      ]
+    },
+    {
+      "id": "k02-03-q2",
+      "sectionId": "k02-03",
+      "question": "次のトークンの確率が高いことの意味として、適切なものはどれか。",
+      "choices": [
+        "学習した文章の傾向から見て、続きとして自然であること",
+        "そのトークンが、事実として正しいと確かめられたこと",
+        "そのトークンが、語彙の中で番号が小さいこと",
+        "そのトークンが、利用者の入力に含まれていたこと"
+      ],
+      "answer": 0,
+      "explanation": "確率は、学習で読んだ文章の傾向を反映した「続きとしての自然さ」です。事実として正しいことを保証するものではありません。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Introduction to Large Language Models（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm"
+        },
+        {
+          "title": "Hugging Face Blog：How to generate text（英語）",
+          "url": "https://huggingface.co/blog/how-to-generate"
+        }
+      ]
+    },
+    {
+      "id": "k02-04-q1",
+      "sectionId": "k02-04",
+      "question": "温度（temperature）を低くしたときの傾向として、適切なものはどれか。",
+      "choices": [
+        "確率の低いトークンも選ばれやすくなり、出力が多様になる",
+        "確率の高いトークンにかたより、出力が安定する",
+        "語彙の大きさが小さくなり、処理が速くなる",
+        "出力できる文章の長さの上限が短くなる"
+      ],
+      "answer": 1,
+      "explanation": "温度を低くすると、確率の高い候補がさらに選ばれやすくなり、毎回似た安定した出力になります。高くすると、確率の差が小さくなって多様になります。",
+      "sources": [
+        {
+          "title": "Hugging Face Transformers：Generation strategies（英語）",
+          "url": "https://huggingface.co/docs/transformers/generation_strategies"
+        },
+        {
+          "title": "Hugging Face Blog：How to generate text（英語）",
+          "url": "https://huggingface.co/blog/how-to-generate"
+        }
+      ]
+    },
+    {
+      "id": "k02-04-q2",
+      "sectionId": "k02-04",
+      "question": "同じ質問をしても、生成AIの回答が毎回少し違うことがある主な理由はどれか。",
+      "choices": [
+        "質問のたびに、モデルが学習し直されているから",
+        "回答が、利用者ごとに保存された内容から選ばれるから",
+        "次のトークンを、確率に従って選んでいるから",
+        "時刻によって、使われる語彙が切り替わるから"
+      ],
+      "answer": 2,
+      "explanation": "多くの場合、次のトークンは確率に従って選ばれます（サンプリング）。そのため、同じ入力でも選ばれるトークンが変わり、回答が変わります。",
+      "sources": [
+        {
+          "title": "Hugging Face Transformers：Generation strategies（英語）",
+          "url": "https://huggingface.co/docs/transformers/generation_strategies"
+        },
+        {
+          "title": "Hugging Face Blog：How to generate text（英語）",
+          "url": "https://huggingface.co/blog/how-to-generate"
+        }
+      ]
+    },
+    {
+      "id": "k02-05-q1",
+      "sectionId": "k02-05",
+      "question": "自己回帰による文章の生成の説明として、適切なものはどれか。",
+      "choices": [
+        "回答の全文を一度に計算してから、まとめて出力する",
+        "保存されている文章の中から、最も近いものを取り出す",
+        "文章の最後から先頭に向かって、逆順に作っていく",
+        "選んだトークンを入力の末尾に足し、次のトークンの予測をくり返す"
+      ],
+      "answer": 3,
+      "explanation": "自己回帰では、次のトークンを1つ選んで入力の末尾に足し、その全体を使ってまた次を予測します。このくり返しで文章ができます。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Introduction to Large Language Models（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm"
+        }
+      ]
+    },
+    {
+      "id": "k02-05-q2",
+      "sectionId": "k02-05",
+      "question": "文章の生成が止まる条件として、適切なものはどれか。",
+      "choices": [
+        "「終わり」を表すトークンが選ばれるか、長さの上限に達したとき",
+        "確率が1位のトークンが、3回続けて選ばれたとき",
+        "語彙にあるトークンを、すべて1回ずつ使い切ったとき",
+        "入力と同じ長さの文章を、出力し終えたとき"
+      ],
+      "answer": 0,
+      "explanation": "生成は、「終わり」を表す特別なトークンが選ばれたとき、または出力の長さの上限に達したときに止まります。上限で止まると、回答が途中で切れることがあります。",
+      "sources": [
+        {
+          "title": "Hugging Face Transformers：Generation strategies（英語）",
+          "url": "https://huggingface.co/docs/transformers/generation_strategies"
+        },
+        {
+          "title": "Hugging Face Blog：How to generate text（英語）",
+          "url": "https://huggingface.co/blog/how-to-generate"
+        }
+      ]
+    }
+  ]
+}

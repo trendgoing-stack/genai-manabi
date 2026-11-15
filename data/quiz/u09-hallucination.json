@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "u09",
+  "questions": [
+    {
+      "id": "u09-01-q1",
+      "sectionId": "u09-01",
+      "question": "ハルシネーションが起こる理由として、適切なものはどれか。",
+      "choices": [
+        "モデルが、利用者をだまそうとしているから",
+        "モデルが、事実を調べるのではなく、続きとして自然な文章を作っているから",
+        "モデルの計算装置が、ときどき故障するから",
+        "利用者の入力が、長すぎるから"
+      ],
+      "answer": 1,
+      "explanation": "モデルは、次のトークンを「続きとしての自然さ」で選んでいます。知識があいまいでも、それらしい文章を書けてしまうことが原因です。",
+      "sources": [
+        {
+          "title": "Wikipedia：ハルシネーション (人工知能)",
+          "url": "https://ja.wikipedia.org/wiki/ハルシネーション_(人工知能)"
+        }
+      ]
+    },
+    {
+      "id": "u09-01-q2",
+      "sectionId": "u09-01",
+      "question": "モデルの応答が、流ちょうで自信のある文章だったときの考え方として、適切なものはどれか。",
+      "choices": [
+        "文章がしっかりしているので、内容も正しいと考えてよい",
+        "長い文章ほど、内容は正確である",
+        "専門用語が多いほど、内容は正確である",
+        "文章の調子は、内容が正しいことの証拠にならない"
+      ],
+      "answer": 3,
+      "explanation": "誤った内容も、正しい内容と同じように流ちょうな文章で出てきます。文章の調子からは、正誤を見分けられません。",
+      "sources": [
+        {
+          "title": "Wikipedia：ハルシネーション (人工知能)",
+          "url": "https://ja.wikipedia.org/wiki/ハルシネーション_(人工知能)"
+        }
+      ]
+    },
+    {
+      "id": "u09-02-q1",
+      "sectionId": "u09-02",
+      "question": "ハルシネーションが特に起こりやすいものはどれか。",
+      "choices": [
+        "人名・数値・日付・出典などの、細かい事実",
+        "渡した文章の、です・ます調への書き直し",
+        "一般によく知られた言葉の、意味の説明",
+        "案をいくつか出すような、正解が1つでない作業"
+      ],
+      "answer": 0,
+      "explanation": "細かい事実は、少し違っていても文章としては自然に見えるので、誤りが起こりやすくなります。",
+      "sources": [
+        {
+          "title": "Wikipedia：ハルシネーション (人工知能)",
+          "url": "https://ja.wikipedia.org/wiki/ハルシネーション_(人工知能)"
+        }
+      ]
+    },
+    {
+      "id": "u09-02-q2",
+      "sectionId": "u09-02",
+      "question": "モデルが挙げた出典（本や論文）の扱いとして、適切なものはどれか。",
+      "choices": [
+        "題名と著者名が書かれていれば、実在すると考えてよい",
+        "出典が3つ以上あれば、内容は正しいと考えてよい",
+        "自分で探して、実在することと、内容を確かめる",
+        "新しい年のものであれば、確かめなくてよい"
+      ],
+      "answer": 2,
+      "explanation": "モデルは、実在しそうな形の出典を作ってしまうことがあります。必ず自分で探して、実在と内容を確かめます。",
+      "sources": [
+        {
+          "title": "Wikipedia：ハルシネーション (人工知能)",
+          "url": "https://ja.wikipedia.org/wiki/ハルシネーション_(人工知能)"
+        }
+      ]
+    },
+    {
+      "id": "u09-03-q1",
+      "sectionId": "u09-03",
+      "question": "ハルシネーションを減らす工夫として、適切なものはどれか。",
+      "choices": [
+        "「絶対に間違えないで」と、強い言葉で何度も書く",
+        "答えの材料になる資料を渡して、その中から答えさせる",
+        "質問を、できるだけ短く、あいまいにする",
+        "同じ会話を、できるだけ長く続ける"
+      ],
+      "answer": 1,
+      "explanation": "資料を渡すと、あいまいな記憶ではなく、コンテキストウィンドウの中の資料を読んで答えられるので、誤りが減ります。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Reduce hallucinations（英語）",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        }
+      ]
+    },
+    {
+      "id": "u09-03-q2",
+      "sectionId": "u09-03",
+      "question": "「資料に書かれていなければ、分からないと答えてください」と書いておく効果はどれか。",
+      "choices": [
+        "モデルの知識のカットオフが、新しくなる",
+        "モデルが、資料を学習して覚える",
+        "応答の誤りが、完全に無くなる",
+        "無理に答えを作ることが、減る"
+      ],
+      "answer": 3,
+      "explanation": "「分からない」という続きが選ばれやすくなり、無理に答えを作ることが減ります。ただし、誤りが完全に無くなるわけではありません。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Reduce hallucinations（英語）",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+        }
+      ]
+    },
+    {
+      "id": "u09-04-q1",
+      "sectionId": "u09-04",
+      "question": "モデルが文字数を正確に数えるのを苦手にしやすい理由はどれか。",
+      "choices": [
+        "文字ではなく、トークンの単位で文章を見ているから",
+        "日本語の文字が、語彙に入っていないから",
+        "文字数を数えると、利用量が増えるから",
+        "文字数は、安全のために答えない決まりだから"
+      ],
+      "answer": 0,
+      "explanation": "モデルは文章をトークンの単位で扱います。1トークンが何文字かは一定でないので、文字数を正確に数えることは苦手です。",
+      "sources": [
+        {
+          "title": "Wikipedia：大規模言語モデル",
+          "url": "https://ja.wikipedia.org/wiki/大規模言語モデル"
+        },
+        {
+          "title": "Hugging Face LLM Course：Tokenizers（英語）",
+          "url": "https://huggingface.co/learn/llm-course/chapter2/4"
+        }
+      ]
+    },
+    {
+      "id": "u09-04-q2",
+      "sectionId": "u09-04",
+      "question": "モデルに「なぜそう答えたのですか」と尋ねたときの説明として、適切なものはどれか。",
+      "choices": [
+        "モデルは、自分の中の計算を正確に読み取って報告する",
+        "理由を尋ねると、モデルはその場で学習し直す",
+        "返ってくる理由も、続きとして自然な文章であり、実際の計算の過程と一致するとは限らない",
+        "理由を尋ねると、必ず「分かりません」と答える"
+      ],
+      "answer": 2,
+      "explanation": "モデルは、自分の中の計算を直接のぞいて報告しているわけではありません。理由の説明も、続きとして自然な文章として作られます。",
+      "sources": [
+        {
+          "title": "Wikipedia：大規模言語モデル",
+          "url": "https://ja.wikipedia.org/wiki/大規模言語モデル"
+        },
+        {
+          "title": "Sharma ほか「Towards Understanding Sycophancy in Language Models」（2023年・英語）",
+          "url": "https://arxiv.org/abs/2310.13548"
+        },
+        {
+          "title": "Turpin ほか「Language Models Don't Always Say What They Think」（2023年・英語）",
+          "url": "https://arxiv.org/abs/2305.04388"
+        }
+      ]
+    }
+  ]
+}

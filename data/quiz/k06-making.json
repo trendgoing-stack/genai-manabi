@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "k06",
+  "questions": [
+    {
+      "id": "k06-01-q1",
+      "sectionId": "k06-01",
+      "question": "事前学習の説明として、適切なものはどれか。",
+      "choices": [
+        "公開する前に、モデルの弱点を探すテスト",
+        "利用者の入力を、あらかじめ読み込んでおく処理",
+        "大量の文章で、次のトークンの予測を学ぶ、最初の段階の学習",
+        "文章を、あらかじめトークンに分けておく処理"
+      ],
+      "answer": 2,
+      "explanation": "事前学習は、大量の文章を使って次のトークンの予測を学ぶ、最初の段階の学習です。言葉と知識の土台が身につきます。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Introduction to Large Language Models（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm"
+        },
+        {
+          "title": "Wikipedia：大規模言語モデル",
+          "url": "https://ja.wikipedia.org/wiki/大規模言語モデル"
+        },
+        {
+          "title": "Google for Developers：Machine Learning Glossary（英語）",
+          "url": "https://developers.google.com/machine-learning/glossary"
+        }
+      ]
+    },
+    {
+      "id": "k06-01-q2",
+      "sectionId": "k06-01",
+      "question": "事前学習だけを終えたモデルに質問を入力したときに、起こりやすいことはどれか。",
+      "choices": [
+        "質問の続きとして自然な文章を書き、答えにならないことがある",
+        "必ず、短く正確な答えだけを返す",
+        "質問の内容を、その場で学習して覚える",
+        "質問を、トークンに分けられずに止まる"
+      ],
+      "answer": 0,
+      "explanation": "事前学習だけのモデルは、入力の続きとして自然な文章を書きます。質問に答えるという振る舞いは、そのあとの調整で身につけます。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：LLMs: What's a large language model?（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+        },
+        {
+          "title": "Wikipedia：大規模言語モデル",
+          "url": "https://ja.wikipedia.org/wiki/大規模言語モデル"
+        },
+        {
+          "title": "Google for Developers：Machine Learning Glossary（英語）",
+          "url": "https://developers.google.com/machine-learning/glossary"
+        }
+      ]
+    },
+    {
+      "id": "k06-02-q1",
+      "sectionId": "k06-02",
+      "question": "ファインチューニングの説明として、適切なものはどれか。",
+      "choices": [
+        "モデルのパラメータの数を、あとから増やすこと",
+        "事前学習のあとに、目的に合わせて追加の学習を行うこと",
+        "利用者が、質問の文章を書き直すこと",
+        "学習に使う文章から、誤りを取り除くこと"
+      ],
+      "answer": 1,
+      "explanation": "ファインチューニングは、事前学習を終えたモデルに、目的に合わせた追加の学習を行うことです。事前学習より、ずっと少ないデータで行えます。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Fine-tuning, distillation, and prompt engineering（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning"
+        }
+      ]
+    },
+    {
+      "id": "k06-02-q2",
+      "sectionId": "k06-02",
+      "question": "RLHF で、モデルの調整に使われるものはどれか。",
+      "choices": [
+        "モデルの応答に対する、人の評価",
+        "トークンの番号の、並び順",
+        "学習にかかった時間の、記録",
+        "利用者が設定した、温度の値"
+      ],
+      "answer": 0,
+      "explanation": "RLHF は、モデルの応答を人が評価し、その評価をもとに、良いと評価される応答が出やすくなるように調整する方法です。",
+      "sources": [
+        {
+          "title": "Ouyang ほか「Training language models to follow instructions with human feedback」（2022年・英語）",
+          "url": "https://arxiv.org/abs/2203.02155"
+        }
+      ]
+    },
+    {
+      "id": "k06-03-q1",
+      "sectionId": "k06-03",
+      "question": "ベンチマークの説明として、適切なものはどれか。",
+      "choices": [
+        "モデルの学習に使う、計算装置のこと",
+        "モデルが一度に扱える、文章の長さのこと",
+        "モデルの応答を、短くまとめる機能のこと",
+        "モデルの能力を比べるための、共通の問題集のこと"
+      ],
+      "answer": 3,
+      "explanation": "ベンチマークは、モデルに解かせて点数を比べるための、共通の問題集です。能力の目安になります。",
+      "sources": [
+        {
+          "title": "Wikipedia：大規模言語モデル",
+          "url": "https://ja.wikipedia.org/wiki/大規模言語モデル"
+        }
+      ]
+    },
+    {
+      "id": "k06-03-q2",
+      "sectionId": "k06-03",
+      "question": "ベンチマークの点数を見るときの注意として、適切なものはどれか。",
+      "choices": [
+        "点数が高いモデルは、どんな使い道でも必ず最も良い",
+        "点数は、モデルを使うたびに変わるので、参考にならない",
+        "点数は目安であり、自分の使い道で試して確かめることが大切である",
+        "点数は、モデルの応答の速さだけを表している"
+      ],
+      "answer": 2,
+      "explanation": "ベンチマークの点数は目安です。問題が学習データに含まれていた可能性や、実際の使い道との違いがあるため、自分の作業で試して確かめます。",
+      "sources": [
+        {
+          "title": "Wikipedia：大規模言語モデル",
+          "url": "https://ja.wikipedia.org/wiki/大規模言語モデル"
+        }
+      ]
+    },
+    {
+      "id": "k06-04-q1",
+      "sectionId": "k06-04",
+      "question": "知識のカットオフの説明として、適切なものはどれか。",
+      "choices": [
+        "モデルが一度に出力できる、文章の長さの上限",
+        "モデルの学習データが集められた時点。それより後のことは、モデルそのものは知らない",
+        "モデルが、危険な依頼を断る基準",
+        "モデルが、古い会話を忘れるまでの時間"
+      ],
+      "answer": 1,
+      "explanation": "知識のカットオフは、学習データが集められた時点です。それより後の出来事は、検索などで補わない限り、モデルは知りません。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：LLMs: What's a large language model?（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+        },
+        {
+          "title": "Claude Platform Docs：Models overview（英語）",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+        },
+        {
+          "title": "Wikipedia：大規模言語モデル",
+          "url": "https://ja.wikipedia.org/wiki/大規模言語モデル"
+        }
+      ]
+    },
+    {
+      "id": "k06-04-q2",
+      "sectionId": "k06-04",
+      "question": "公開されたモデルを利用者が使っているときの状態として、適切なものはどれか。",
+      "choices": [
+        "会話のたびに、パラメータが少しずつ書き換えられている",
+        "利用者ごとに、別々のパラメータが作られている",
+        "1日の終わりに、その日の会話で学習し直している",
+        "パラメータは固定されていて、推論だけを行っている"
+      ],
+      "answer": 3,
+      "explanation": "公開されたモデルは、パラメータが固定された状態で推論を行います。新しくなるのは、別の版のモデルに入れ替わったときです。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：LLMs: What's a large language model?（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+        },
+        {
+          "title": "Claude Platform Docs：Models overview（英語）",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview"
+        },
+        {
+          "title": "Wikipedia：大規模言語モデル",
+          "url": "https://ja.wikipedia.org/wiki/大規模言語モデル"
+        }
+      ]
+    }
+  ]
+}

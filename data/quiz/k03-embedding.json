@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "k03",
+  "questions": [
+    {
+      "id": "k03-01-q1",
+      "sectionId": "k03-01",
+      "question": "埋め込み（エンベディング）の説明として、適切なものはどれか。",
+      "choices": [
+        "トークンを、意味を表す数の並び（ベクトル）で表したもの",
+        "文章を、トークンに分けるための規則の一覧",
+        "トークンに付けられた、通し番号のこと",
+        "次のトークンを選ぶときの、ばらつきの設定"
+      ],
+      "answer": 0,
+      "explanation": "埋め込みは、トークンを数の並び（ベクトル）で表したものです。番号はただの背番号で、意味はベクトルが表します。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Embeddings（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/embeddings"
+        }
+      ]
+    },
+    {
+      "id": "k03-01-q2",
+      "sectionId": "k03-01",
+      "question": "埋め込みのベクトルの値は、どのように決まるか。",
+      "choices": [
+        "辞書の説明文をもとに、人が1つずつ入力する",
+        "トークンの番号から、決まった式で計算する",
+        "最初はでたらめな値で、学習の中で調整される",
+        "文字の形の似ている度合いから計算する"
+      ],
+      "answer": 2,
+      "explanation": "埋め込みの値はモデルのパラメータの一部で、最初はでたらめな値から始まり、学習の中で少しずつ調整されます。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Embeddings（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/embeddings"
+        }
+      ]
+    },
+    {
+      "id": "k03-02-q1",
+      "sectionId": "k03-02",
+      "question": "学習が進んだ埋め込みで、ベクトルが近くなりやすい言葉の組はどれか。",
+      "choices": [
+        "文字数が同じ言葉どうし",
+        "似た文脈で使われる言葉どうし",
+        "トークンの番号が隣り合う言葉どうし",
+        "五十音順で近い言葉どうし"
+      ],
+      "answer": 1,
+      "explanation": "似た文脈で使われる言葉は、似たベクトルになっていきます。番号や文字数、読みの順番は、ベクトルの近さとは関係がありません。",
+      "sources": [
+        {
+          "title": "Mikolov ほか「Efficient Estimation of Word Representations in Vector Space」（2013年・英語）",
+          "url": "https://arxiv.org/abs/1301.3781"
+        }
+      ]
+    },
+    {
+      "id": "k03-02-q2",
+      "sectionId": "k03-02",
+      "question": "本物の埋め込みが、2個ではなく数百〜数千個の数を使う理由として、適切なものはどれか。",
+      "choices": [
+        "数が多いほど、トークンの番号を速く探せるから",
+        "語彙の大きさと同じ個数にする決まりがあるから",
+        "数が多いほど、文章を短いトークンに分けられるから",
+        "たくさんの観点での近さを、同時に表せるから"
+      ],
+      "answer": 3,
+      "explanation": "数が多いと、種類・大きさ・印象など、さまざまな観点での近さを同時に表せます。2個の数では、表せる関係がごく限られます。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Embeddings（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/embeddings"
+        }
+      ]
+    },
+    {
+      "id": "k03-03-q1",
+      "sectionId": "k03-03",
+      "question": "埋め込みに位置の情報を足す理由として、適切なものはどれか。",
+      "choices": [
+        "並び順が違えば意味が変わるのに、埋め込みだけでは順番が分からないから",
+        "トークンの数を減らして、計算を速くするため",
+        "語彙に無い言葉を、表せるようにするため",
+        "出力する文章の長さを、あらかじめ決めるため"
+      ],
+      "answer": 0,
+      "explanation": "埋め込みは「どのトークンか」を表すだけで、「何番目か」を表しません。並び順をモデルに伝えるために、位置の情報を足します。",
+      "sources": [
+        {
+          "title": "Vaswani ほか「Attention Is All You Need」（2017年・英語）",
+          "url": "https://arxiv.org/abs/1706.03762"
+        },
+        {
+          "title": "Su ほか「RoFormer: Enhanced Transformer with Rotary Position Embedding」（2021年・英語）",
+          "url": "https://arxiv.org/abs/2104.09864"
+        }
+      ]
+    },
+    {
+      "id": "k03-03-q2",
+      "sectionId": "k03-03",
+      "question": "最初の Transformer で、位置の情報を足したあと、モデルの本体に入力されるベクトルが表しているものはどれか。",
+      "choices": [
+        "そのトークンが、学習データに出てきた回数",
+        "そのトークンが、次に選ばれる確率",
+        "どのトークンか、という情報と、どこにあるか、という情報",
+        "文章全体の長さと、使われている言語"
+      ],
+      "answer": 2,
+      "explanation": "埋め込み（どのトークンか）に位置の情報（どこにあるか）を足したものが、モデルの本体への入力になります。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：LLMs: What's a large language model?（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+        },
+        {
+          "title": "Su ほか「RoFormer: Enhanced Transformer with Rotary Position Embedding」（2021年・英語）",
+          "url": "https://arxiv.org/abs/2104.09864"
+        }
+      ]
+    },
+    {
+      "id": "k03-04-q1",
+      "sectionId": "k03-04",
+      "question": "埋め込みの表から取り出した直後のベクトルの説明として、適切なものはどれか。",
+      "choices": [
+        "文脈に合わせて、意味がすでに区別されている",
+        "同じトークンなら、どんな文の中でも同じである",
+        "文の中の位置によって、取り出すたびに値が変わる",
+        "前の会話の内容を、すでに含んでいる"
+      ],
+      "answer": 1,
+      "explanation": "表から取り出した直後のベクトルは、同じトークンなら同じです。文脈による意味の違いは、モデルの中で計算が進むうちに反映されます。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Embeddings（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/embeddings"
+        }
+      ]
+    },
+    {
+      "id": "k03-04-q2",
+      "sectionId": "k03-04",
+      "question": "同じ言葉が、文脈に合った意味のベクトルに変わっていくしくみはどれか。",
+      "choices": [
+        "文脈ごとに、別の語彙に切り替える",
+        "言葉を、さらに細かいトークンに分け直す",
+        "温度を下げて、意味を1つに絞る",
+        "周りの言葉の情報を、ベクトルに混ぜ込む"
+      ],
+      "answer": 3,
+      "explanation": "モデルの中で、周りの言葉の情報がそれぞれのベクトルに混ぜ込まれ、その文脈での意味を表すようになります。これを行うのが注意機構です。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：LLMs: What's a large language model?（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+        }
+      ]
+    }
+  ]
+}

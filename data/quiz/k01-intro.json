@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "k01",
+  "questions": [
+    {
+      "id": "k01-01-q1",
+      "sectionId": "k01-01",
+      "question": "生成AIの説明として、最も適切なものはどれか。",
+      "choices": [
+        "学習したデータの傾向をもとに、文章や画像などを新しく作るAI",
+        "人が書いた規則に従って、決まった答えを返すプログラム",
+        "写真に写っているものを、決まった種類に分類するAI",
+        "データベースから、一致する文章を探して表示するしくみ"
+      ],
+      "answer": 0,
+      "explanation": "生成AIは、学習したデータの傾向をもとに新しい内容を作ります。規則を人が書くプログラムや、決まった選択肢に分類するAI、文章を探して表示する検索とは、しくみが違います。",
+      "sources": [
+        {
+          "title": "Wikipedia：生成的人工知能",
+          "url": "https://ja.wikipedia.org/wiki/生成的人工知能"
+        }
+      ]
+    },
+    {
+      "id": "k01-01-q2",
+      "sectionId": "k01-01",
+      "question": "AI・機械学習・ディープラーニング・生成AIの関係として、正しいものはどれか。",
+      "choices": [
+        "生成AIの中に、機械学習とAIが含まれる",
+        "機械学習とディープラーニングは、互いに関係のない別の技術である",
+        "AIの中に機械学習があり、その中にディープラーニングがあり、生成AIはその応用である",
+        "ディープラーニングの中に、AIと機械学習が含まれる"
+      ],
+      "answer": 2,
+      "explanation": "AIが最も広い総称で、その中に機械学習、さらにその中にディープラーニングがあります。現在の生成AIの多くは、ディープラーニングを使った応用として作られています。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：LLMs: What's a large language model?（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+        }
+      ]
+    },
+    {
+      "id": "k01-02-q1",
+      "sectionId": "k01-02",
+      "question": "機械学習の「学習」で行っていることはどれか。",
+      "choices": [
+        "人が、判定のための規則を1つずつ書き足す",
+        "例に合う出力が出るように、パラメータを少しずつ調整する",
+        "利用者の質問を保存して、あとで検索できるようにする",
+        "出来上がったモデルを使って、新しい入力に答える"
+      ],
+      "answer": 1,
+      "explanation": "学習は、例を入力して出力と正解のずれを確かめ、ずれが小さくなる向きにパラメータを調整する作業です。出来上がったモデルを使って答える段階は、推論と呼びます。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Introduction to Large Language Models（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm"
+        },
+        {
+          "title": "Google for Developers：What is Machine Learning?（英語）",
+          "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml"
+        }
+      ]
+    },
+    {
+      "id": "k01-02-q2",
+      "sectionId": "k01-02",
+      "question": "チャットで生成AIを使っているときの説明として、適切なものはどれか。",
+      "choices": [
+        "会話のたびに、モデルのパラメータが書き換えられている",
+        "学習と推論を、1つの発言ごとに交互に行っている",
+        "利用者の入力を使って、その場でモデルを作り直している",
+        "学習済みのモデルを使う「推論」を行っている"
+      ],
+      "answer": 3,
+      "explanation": "利用者が使っているときは、学習済みのモデルで出力を得る推論の段階です。ふつう、会話の途中でパラメータは変わりません。前の発言を踏まえて答えられるのは、それまでの会話が入力として渡されているからです。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Introduction to Large Language Models（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm"
+        },
+        {
+          "title": "Google for Developers：What is Machine Learning?（英語）",
+          "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml"
+        }
+      ]
+    },
+    {
+      "id": "k01-03-q1",
+      "sectionId": "k01-03",
+      "question": "大規模言語モデル（LLM）が、学習で主に練習していることはどれか。",
+      "choices": [
+        "文章の途中まで見て、次に来る言葉を予測する",
+        "質問と回答の組を、そのまま丸ごと暗記する",
+        "文章を、文法の規則に従って品詞に分解する",
+        "ウェブページを、キーワードで検索して並べ替える"
+      ],
+      "answer": 0,
+      "explanation": "LLM は、文章の続きに来る言葉を予測する練習を、大量の文章でくり返して作られます。続きを上手に予測する過程で、文法や知識がパラメータに取り込まれます。",
+      "sources": [
+        {
+          "title": "Wikipedia：大規模言語モデル",
+          "url": "https://ja.wikipedia.org/wiki/大規模言語モデル"
+        }
+      ]
+    },
+    {
+      "id": "k01-03-q2",
+      "sectionId": "k01-03",
+      "question": "LLM が要約や翻訳など、さまざまな作業をこなせる理由として、適切なものはどれか。",
+      "choices": [
+        "作業の種類ごとに、別々のプログラムが組み込まれているから",
+        "利用者の指示を、人間の担当者が裏で確認しているから",
+        "どの作業も「入力に続く文章を書く」という同じ動作で行えるから",
+        "作業ごとの正解が、すべてデータベースに保存されているから"
+      ],
+      "answer": 2,
+      "explanation": "LLM にとっては、回答も要約も翻訳も「入力に続く文章を書く」という同じ動作です。指示と材料を入力に書くと、その続きとして、求められた文章を書きます。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Introduction to Large Language Models（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm"
+        }
+      ]
+    },
+    {
+      "id": "k01-04-q1",
+      "sectionId": "k01-04",
+      "question": "ハルシネーションの説明として、適切なものはどれか。",
+      "choices": [
+        "モデルが、同じ文章を何度もくり返して出力すること",
+        "事実と違う内容を、もっともらしい文章で出力してしまうこと",
+        "入力が長すぎて、モデルが途中までしか読めないこと",
+        "利用者の入力が、モデルの学習に使われること"
+      ],
+      "answer": 1,
+      "explanation": "ハルシネーションは、事実と違う内容をもっともらしく書いてしまう現象です。LLM は事実を調べているのではなく、自然な続きを作っているために起こります。",
+      "sources": [
+        {
+          "title": "Wikipedia：大規模言語モデル",
+          "url": "https://ja.wikipedia.org/wiki/大規模言語モデル"
+        }
+      ]
+    },
+    {
+      "id": "k01-04-q2",
+      "sectionId": "k01-04",
+      "question": "LLM が、学習より後に起きた出来事を答えられないことがある理由はどれか。",
+      "choices": [
+        "新しい話題には、安全のために答えないと決められているから",
+        "日付を含む質問は、計算が必要になるから",
+        "新しい出来事は、文章として表すことが難しいから",
+        "学習に使ったデータに、その出来事が入っていないから"
+      ],
+      "answer": 3,
+      "explanation": "LLM の知識は、学習に使ったデータから得たものです。それより後の出来事は入っていないため、検索の機能や資料の添付で補う必要があります。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：LLMs: What's a large language model?（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "dataVersion": "2026.11.15-7",
+  "schemaVersion": 1,
+  "parts": [
+    {
+      "id": "k",
+      "title": "第1部 しくみの基本",
+      "order": 1
+    },
+    {
+      "id": "u",
+      "title": "第2部 使うときのしくみ",
+      "order": 2
+    },
+    {
+      "id": "s",
+      "title": "第3部 広がりと社会",
+      "order": 3
+    }
+  ],
+  "textFiles": [
+    "text/k01-intro.json",
+    "text/k02-token.json",
+    "text/k03-embedding.json",
+    "text/k04-learning.json",
+    "text/k05-transformer.json",
+    "text/k06-making.json",
+    "text/u07-context.json",
+    "text/u08-prompt.json",
+    "text/u09-hallucination.json",
+    "text/u10-rag.json",
+    "text/u11-agent.json",
+    "text/s12-image.json",
+    "text/s13-multimodal.json",
+    "text/s14-safety.json"
+  ],
+  "dictFiles": [],
+  "quizFiles": [
+    "quiz/k01-intro.json",
+    "quiz/k02-token.json",
+    "quiz/k03-embedding.json",
+    "quiz/k04-learning.json",
+    "quiz/k05-transformer.json",
+    "quiz/k06-making.json",
+    "quiz/u07-context.json",
+    "quiz/u08-prompt.json",
+    "quiz/u09-hallucination.json",
+    "quiz/u10-rag.json",
+    "quiz/u11-agent.json",
+    "quiz/s12-image.json",
+    "quiz/s13-multimodal.json",
+    "quiz/s14-safety.json"
+  ],
+  "glossaryFile": "glossary.json",
+  "tryFile": "try.json",
+  "counts": {
+    "sections": 57,
+    "quiz": 114,
+    "dict": 0,
+    "glossary": 65,
+    "try": 0
+  }
+}

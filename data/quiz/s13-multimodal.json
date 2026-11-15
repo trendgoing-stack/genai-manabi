@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "s13",
+  "questions": [
+    {
+      "id": "s13-01-q1",
+      "sectionId": "s13-01",
+      "question": "マルチモーダルなモデルの説明として、適切なものはどれか。",
+      "choices": [
+        "複数の言語を、同時に翻訳できるモデル",
+        "複数の利用者と、同時に会話できるモデル",
+        "文章・画像・音声など、複数の種類の情報を扱えるモデル",
+        "複数の計算装置を使って、学習したモデル"
+      ],
+      "answer": 2,
+      "explanation": "マルチモーダルとは、文章・画像・音声など、複数の種類の情報（モダリティ）を扱えることです。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Vision（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/vision"
+        }
+      ]
+    },
+    {
+      "id": "s13-01-q2",
+      "sectionId": "s13-01",
+      "question": "種類の違う情報を、1つのモデルで扱える理由として、適切なものはどれか。",
+      "choices": [
+        "どの情報も、ベクトルの並びという同じ形にそろえて処理するから",
+        "情報の種類ごとに、人が内容を文章に書き直しているから",
+        "画像や音声を、すべて学習データから検索しているから",
+        "種類ごとに、別々の会社のモデルに送っているから"
+      ],
+      "answer": 0,
+      "explanation": "Transformer は、ベクトルの並びを処理するしくみです。画像や音声もベクトルの並びに変えれば、同じしくみで処理できます。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Introduction to Large Language Models（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm"
+        },
+        {
+          "title": "Liu ほか「Visual Instruction Tuning」（2023年・英語）",
+          "url": "https://arxiv.org/abs/2304.08485"
+        }
+      ]
+    },
+    {
+      "id": "s13-02-q1",
+      "sectionId": "s13-02",
+      "question": "モデルに画像を渡すときの処理として、適切なものはどれか。",
+      "choices": [
+        "画像を、説明文に書き直してから渡す",
+        "画像を小さな区画（パッチ）に分け、それぞれをベクトルに変えて渡す",
+        "画像の中の文字だけを、取り出して渡す",
+        "画像のファイル名だけを、渡す"
+      ],
+      "answer": 1,
+      "explanation": "画像は小さな区画（パッチ）に分けられ、それぞれがベクトルに変えられて、文章のトークンと同じ並びに入ります。",
+      "sources": [
+        {
+          "title": "Dosovitskiy ほか「An Image is Worth 16x16 Words」（2020年・英語）",
+          "url": "https://arxiv.org/abs/2010.11929"
+        },
+        {
+          "title": "Liu ほか「Visual Instruction Tuning」（2023年・英語）",
+          "url": "https://arxiv.org/abs/2304.08485"
+        }
+      ]
+    },
+    {
+      "id": "s13-02-q2",
+      "sectionId": "s13-02",
+      "question": "モデルによる画像の読み取りの注意点として、適切なものはどれか。",
+      "choices": [
+        "画像は、コンテキストウィンドウをまったく使わない",
+        "画像の読み取りでは、ハルシネーションは起こらない",
+        "画像の中の数値は、必ず正確に読み取れる",
+        "小さな文字や細かい数値は、読み違えることがある"
+      ],
+      "answer": 3,
+      "explanation": "画像の読み取りでも、読み違いやハルシネーションは起こります。大事な数値は、元の画像と見比べます。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Vision（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/vision"
+        },
+        {
+          "title": "Liu ほか「Visual Instruction Tuning」（2023年・英語）",
+          "url": "https://arxiv.org/abs/2304.08485"
+        }
+      ]
+    },
+    {
+      "id": "s13-03-q1",
+      "sectionId": "s13-03",
+      "question": "音声認識の説明として、適切なものはどれか。",
+      "choices": [
+        "音声を、文章に変えること",
+        "文章を、音声に変えること",
+        "音声の大きさを、自動で調整すること",
+        "話している人が本人かどうかを、確かめること"
+      ],
+      "answer": 0,
+      "explanation": "音声を文章に変えることを音声認識、文章を音声に変えることを音声合成と呼びます。",
+      "sources": [
+        {
+          "title": "Radford ほか「Robust Speech Recognition via Large-Scale Weak Supervision」（2022年・英語）",
+          "url": "https://arxiv.org/abs/2212.04356"
+        }
+      ]
+    },
+    {
+      "id": "s13-03-q2",
+      "sectionId": "s13-03",
+      "question": "声をまねた音声を作れる技術に対する心構えとして、適切なものはどれか。",
+      "choices": [
+        "知っている人の声であれば、本人だと判断してよい",
+        "電話の音声は、まねることができないので安心である",
+        "声だけで本人だと判断せず、大事な依頼は別の方法で確かめる",
+        "音声合成は、文章の読み上げにしか使えないので心配ない"
+      ],
+      "answer": 2,
+      "explanation": "短い録音から、その人に似せた声を作る技術があります。お金や大事な情報に関わる依頼は、声だけで判断せず、別の方法で確かめます。",
+      "sources": [
+        {
+          "title": "Wikipedia：生成的人工知能",
+          "url": "https://ja.wikipedia.org/wiki/生成的人工知能"
+        }
+      ]
+    },
+    {
+      "id": "s13-04-q1",
+      "sectionId": "s13-04",
+      "question": "動画の生成で、画像の生成に加えて必要になることはどれか。",
+      "choices": [
+        "画像の中の文字を、正しく描くこと",
+        "コマからコマへの、時間のつながりを自然にすること",
+        "画像を、白黒に変えること",
+        "プロンプトを、英語に翻訳すること"
+      ],
+      "answer": 1,
+      "explanation": "動画は、時間の順に並んだ画像です。1枚ごとの自然さに加えて、コマからコマへのつながりの自然さが必要になります。",
+      "sources": [
+        {
+          "title": "Wikipedia：生成的人工知能",
+          "url": "https://ja.wikipedia.org/wiki/生成的人工知能"
+        },
+        {
+          "title": "Ho ほか「Video Diffusion Models」（2022年・英語）",
+          "url": "https://arxiv.org/abs/2204.03458"
+        }
+      ]
+    },
+    {
+      "id": "s13-04-q2",
+      "sectionId": "s13-04",
+      "question": "文章・画像・音声・動画の生成に共通する考え方として、適切なものはどれか。",
+      "choices": [
+        "人が書いた規則に従って、決まった出力を返す",
+        "保存してあるデータの中から、一致するものを探して返す",
+        "利用者の入力を、そのまま並べ替えて返す",
+        "情報を数の並びに変え、データから傾向を学び、その傾向に沿って少しずつ作る"
+      ],
+      "answer": 3,
+      "explanation": "どの種類でも、情報を数の並びに変え、大量のデータから自然なものの傾向を学び、それに沿って少しずつ作り出しています。",
+      "sources": [
+        {
+          "title": "Wikipedia：生成的人工知能",
+          "url": "https://ja.wikipedia.org/wiki/生成的人工知能"
+        },
+        {
+          "title": "Ho ほか「Video Diffusion Models」（2022年・英語）",
+          "url": "https://arxiv.org/abs/2204.03458"
+        }
+      ]
+    }
+  ]
+}

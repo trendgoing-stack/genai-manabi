@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "u11",
+  "questions": [
+    {
+      "id": "u11-01-q1",
+      "sectionId": "u11-01",
+      "question": "ツール呼び出しのしくみとして、適切なものはどれか。",
+      "choices": [
+        "モデルが、自分の中で検索や計算のプログラムを直接動かす",
+        "モデルが「この道具を使いたい」という決まった形の文章を出力し、アプリが代わりに実行する",
+        "利用者が、道具の実行結果を毎回手で入力する",
+        "道具の機能が、学習によってパラメータに書き込まれている"
+      ],
+      "answer": 1,
+      "explanation": "モデルができるのは文章の出力だけです。道具を使いたいという決まった形の出力をアプリが読み取り、代わりに実行して、結果を入力に足します。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Tool use with Claude（英語）",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+        }
+      ]
+    },
+    {
+      "id": "u11-01-q2",
+      "sectionId": "u11-01",
+      "question": "道具を実行した結果は、どのようにしてモデルに伝わるか。",
+      "choices": [
+        "モデルのパラメータに、書き込まれる",
+        "モデルの語彙に、追加される",
+        "次回の学習のときに、使われる",
+        "モデルへの入力に足されて、モデルがそれを読む"
+      ],
+      "answer": 3,
+      "explanation": "実行の結果は、入力（コンテキストウィンドウ）に足されます。モデルはそれを読んで、応答の続きを書きます。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Tool use with Claude（英語）",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+        }
+      ]
+    },
+    {
+      "id": "u11-02-q1",
+      "sectionId": "u11-02",
+      "question": "エージェントの説明として、適切なものはどれか。",
+      "choices": [
+        "目的に向けて、道具の使用をくり返しながら仕事を進めるしくみ",
+        "1回の質問に、1回だけ答えるしくみ",
+        "モデルの学習を、自動でくり返すしくみ",
+        "利用者の代わりに、プロンプトを短くするしくみ"
+      ],
+      "answer": 0,
+      "explanation": "エージェントは、考える・道具を使う・結果を見る、というくり返しで、目的を達成するまで仕事を進めます。",
+      "sources": [
+        {
+          "title": "Yao ほか「ReAct: Synergizing Reasoning and Acting in Language Models」（2022年・英語）",
+          "url": "https://arxiv.org/abs/2210.03629"
+        }
+      ]
+    },
+    {
+      "id": "u11-02-q2",
+      "sectionId": "u11-02",
+      "question": "エージェントで、次に何をするかを決めているものはどれか。",
+      "choices": [
+        "あらかじめ人が書いた、固定の手順書だけ",
+        "道具そのもの",
+        "モデル（途中の結果に応じて、次の行動を決める）",
+        "利用者が、1手ずつ指定する"
+      ],
+      "answer": 2,
+      "explanation": "エージェントでは、途中の結果に応じて、次の行動をモデルが決めます。決まった手順をなぞるだけではない点が特徴です。",
+      "sources": [
+        {
+          "title": "Yao ほか「ReAct: Synergizing Reasoning and Acting in Language Models」（2022年・英語）",
+          "url": "https://arxiv.org/abs/2210.03629"
+        }
+      ]
+    },
+    {
+      "id": "u11-03-q1",
+      "sectionId": "u11-03",
+      "question": "応答の前に考えを書き出すモデルが、複雑な問題に強い理由はどれか。",
+      "choices": [
+        "考えている間に、パラメータが調整されるから",
+        "書き出した考えが入力になり、応答がそれを踏まえて書かれるから",
+        "考えている間に、新しい学習データを集めるから",
+        "考えるときだけ、語彙が大きくなるから"
+      ],
+      "answer": 1,
+      "explanation": "書き出した考えはコンテキストウィンドウに入り、あとに続く応答の入力になります。しくみは、これまでと同じ自己回帰です。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Thinking（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/thinking"
+        }
+      ]
+    },
+    {
+      "id": "u11-03-q2",
+      "sectionId": "u11-03",
+      "question": "応答の前に考えを書き出す機能を使うときの特徴として、適切なものはどれか。",
+      "choices": [
+        "どんな質問でも、必ず速く答えられる",
+        "時間と利用量が減る",
+        "誤りが、完全に無くなる",
+        "時間と利用量が増えるので、簡単な質問には不要なことも多い"
+      ],
+      "answer": 3,
+      "explanation": "考えを書き出すぶん、時間と利用量が増えます。計算や手順の多い問題には有効ですが、簡単な質問には不要なことも多くあります。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Thinking（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/thinking"
+        }
+      ]
+    },
+    {
+      "id": "u11-04-q1",
+      "sectionId": "u11-04",
+      "question": "道具を使えるモデルに仕事を任せるときの注意として、適切なものはどれか。",
+      "choices": [
+        "取り消せない操作は、実行の前に内容を確かめる",
+        "権限は、念のため、できるだけ多く渡しておく",
+        "最初から、大事な本番の作業を任せる",
+        "何をしたかの記録は、確かめなくてよい"
+      ],
+      "answer": 0,
+      "explanation": "道具を使えるモデルでは、誤りが実際の操作になります。取り消せない操作は実行の前に確かめ、渡す権限は必要な分だけにします。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Tool use with Claude（英語）",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+        },
+        {
+          "title": "OWASP：LLM01:2025 Prompt Injection（英語）",
+          "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+        }
+      ]
+    },
+    {
+      "id": "u11-04-q2",
+      "sectionId": "u11-04",
+      "question": "プロンプトインジェクションの説明として、適切なものはどれか。",
+      "choices": [
+        "プロンプトを長く書きすぎて、窓からあふれること",
+        "プロンプトに例を入れて、型を真似させること",
+        "外から取り込んだ文章に紛れた指示に、モデルが従ってしまうこと",
+        "プロンプトを、別の言語に翻訳して入力すること"
+      ],
+      "answer": 2,
+      "explanation": "モデルにとっては、利用者の指示も、外から取り込んだ文章も、同じ窓の中の文章です。紛れ込んだ指示に従ってしまうおそれがあります。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Tool use with Claude（英語）",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+        },
+        {
+          "title": "OWASP：LLM01:2025 Prompt Injection（英語）",
+          "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "u08",
+  "questions": [
+    {
+      "id": "u08-01-q1",
+      "sectionId": "u08-01",
+      "question": "プロンプトの役割の説明として、適切なものはどれか。",
+      "choices": [
+        "モデルのパラメータを、その場で書き換える命令",
+        "モデルが参照する、学習データの場所の指定",
+        "モデルが書く「続き」として、何が自然かを決める条件",
+        "モデルの語彙に、新しい言葉を追加する手続き"
+      ],
+      "answer": 2,
+      "explanation": "モデルは入力の続きとして自然な文章を書きます。プロンプトは、その続きを決める条件で、書かれた言葉が次のトークンの確率に影響します。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Prompting best practices（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        }
+      ]
+    },
+    {
+      "id": "u08-01-q2",
+      "sectionId": "u08-01",
+      "question": "情報の少ない、あいまいなプロンプトを入力したときに、起こりやすいことはどれか。",
+      "choices": [
+        "ありがちな、平均的な内容の応答になる",
+        "利用者の考えを読み取って、最適な応答になる",
+        "応答が、必ずエラーになる",
+        "学習データの中の文章が、そのまま出力される"
+      ],
+      "answer": 0,
+      "explanation": "情報が少ないと、続きとして考えられる範囲が広いので、ありがちな平均的な応答になります。条件を書き足すと、範囲が絞られます。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Prompting best practices（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        }
+      ]
+    },
+    {
+      "id": "u08-02-q1",
+      "sectionId": "u08-02",
+      "question": "望む応答に近づけるために、プロンプトに書くとよいものの組として、適切なものはどれか。",
+      "choices": [
+        "モデルの名前と、学習に使われた文章の量",
+        "目的・読み手・条件・出力の形式",
+        "語彙の大きさと、層の数",
+        "学習率と、損失の値"
+      ],
+      "answer": 1,
+      "explanation": "目的、読み手、条件、出力の形式を書くと、続きとして自然な応答の範囲が絞られ、望む応答に近づきます。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Prompting best practices（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        }
+      ]
+    },
+    {
+      "id": "u08-02-q2",
+      "sectionId": "u08-02",
+      "question": "「あなたは医師です」のように役割を与えたときの説明として、適切なものはどれか。",
+      "choices": [
+        "医学の知識が、モデルに新しく追加される",
+        "応答の内容が、医師によって確認される",
+        "モデルが、医療用の別のモデルに切り替わる",
+        "その立場らしい書き方になりやすいが、正確さが保証されるわけではない"
+      ],
+      "answer": 3,
+      "explanation": "役割を与えると、その立場の文章の傾向が引き出されますが、知識が増えるわけではなく、正確さは保証されません。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Prompting best practices（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        }
+      ]
+    },
+    {
+      "id": "u08-03-q1",
+      "sectionId": "u08-03",
+      "question": "プロンプトに例をいくつか書く方法（few-shot）が効く理由として、適切なものはどれか。",
+      "choices": [
+        "例を使って、モデルのパラメータが書き換えられるから",
+        "例が、モデルの語彙に登録されるから",
+        "例の型が続くのが自然なので、同じ型で続きを書くから",
+        "例を、モデルが学習データと照らし合わせるから"
+      ],
+      "answer": 2,
+      "explanation": "同じ型のやり取りが並んでいると、その型で続けるのが最も自然になります。パラメータは変わらず、窓の中の例を読んでいるだけです。",
+      "sources": [
+        {
+          "title": "Brown ほか「Language Models are Few-Shot Learners」（2020年・英語）",
+          "url": "https://arxiv.org/abs/2005.14165"
+        },
+        {
+          "title": "Claude Platform Docs：Prompting best practices（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        }
+      ]
+    },
+    {
+      "id": "u08-03-q2",
+      "sectionId": "u08-03",
+      "question": "プロンプトに書いた例の効果について、適切なものはどれか。",
+      "choices": [
+        "一度見せれば、別の利用者の会話でも効く",
+        "例がコンテキストウィンドウの中にある間だけ効く",
+        "一度見せれば、新しい会話でもずっと効く",
+        "例の数が多いほど、モデルの知識のカットオフが新しくなる"
+      ],
+      "answer": 1,
+      "explanation": "例を見せる方法は学習ではないので、例が窓の中にある間だけ効きます。新しい会話では、また例を見せる必要があります。",
+      "sources": [
+        {
+          "title": "Brown ほか「Language Models are Few-Shot Learners」（2020年・英語）",
+          "url": "https://arxiv.org/abs/2005.14165"
+        },
+        {
+          "title": "Claude Platform Docs：Prompting best practices（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        }
+      ]
+    },
+    {
+      "id": "u08-04-q1",
+      "sectionId": "u08-04",
+      "question": "「順を追って考えてから答えて」と頼むと、複雑な問題で誤りが減りやすい理由はどれか。",
+      "choices": [
+        "書き出した途中の考えが、あとに続く答えの入力になるから",
+        "モデルが、計算専用の装置に切り替わるから",
+        "考える時間のぶん、パラメータが調整されるから",
+        "温度が、自動で0になるから"
+      ],
+      "answer": 0,
+      "explanation": "モデルは1トークンずつ書き、書いた内容は次の予測の入力になります。途中の考えを書くと、答えはそれを踏まえたものになります。",
+      "sources": [
+        {
+          "title": "Wei ほか「Chain-of-Thought Prompting Elicits Reasoning in Large Language Models」（2022年・英語）",
+          "url": "https://arxiv.org/abs/2201.11903"
+        },
+        {
+          "title": "Claude Platform Docs：Prompting best practices（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        }
+      ]
+    },
+    {
+      "id": "u08-04-q2",
+      "sectionId": "u08-04",
+      "question": "プロンプトの工夫の限界として、適切なものはどれか。",
+      "choices": [
+        "プロンプトは、日本語では効果がない",
+        "長いプロンプトは、必ず無視される",
+        "プロンプトを変えても、応答は一切変わらない",
+        "モデルが持っていない知識は、書き方では補えない"
+      ],
+      "answer": 3,
+      "explanation": "知識は、学習で得たものと、コンテキストウィンドウに入っている内容で決まります。持っていない知識は、資料を渡すなどして補う必要があります。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Prompting best practices（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        }
+      ]
+    }
+  ]
+}

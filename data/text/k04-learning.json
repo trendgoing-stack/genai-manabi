@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "id": "k04",
+  "part": "k",
+  "order": 4,
+  "title": "第4章 ニューラルネットワークと学習",
+  "summary": "モデルの計算の土台であるニューラルネットワークと、パラメータを調整する「学習」のしくみを学びます。ずれを数値にして、坂を下るように少しずつ直す流れを、デモで確かめます。",
+  "minutes": 5,
+  "sections": [
+    {
+      "id": "k04-01",
+      "title": "4.1 ニューラルネットワークの形",
+      "points": [
+        "入力の数に重みを掛けて足し合わせる、という単純な計算が基本",
+        "この計算をたくさん並べて層にし、層を何段も重ねる",
+        "重みがパラメータ。どんな計算になるかは、重みの値で決まる"
+      ],
+      "digest": {
+        "text": "ニューラルネットワークは、数を受け取り、それぞれに重みを掛けて足し合わせ、簡単な変換をして次へ渡す、という小さな計算をたくさんつないだものです。この小さな計算を並べたものを層と呼び、層を何段も重ねることで、複雑な関係を表せるようになります。どんな計算をするかは、重みの値で決まります。この重みが、学習で調整されるパラメータです。",
+        "keys": [
+          "基本の計算：重みを掛けて足し、簡単な変換をする",
+          "層を重ねると、複雑な関係を表せる",
+          "重み＝パラメータ"
+        ]
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "ニューラルネットワークの基本は、とても単純な計算です。いくつかの数を受け取り、それぞれに重みと呼ばれる数を掛けて、足し合わせます。その結果に簡単な変換（活性化関数）をして、1つの数を出します。"
+        },
+        {
+          "type": "example",
+          "title": "例",
+          "text": "入力が 2 と 3、重みが 0.5 と -1 のとき、掛けて足すと 2×0.5 ＋ 3×(-1) ＝ -2 です。",
+          "answer": "重みの大きさ（プラスかマイナスかを除いた大きさ）が大きい入力ほど、結果に強く影響します。重みがマイナスなら、逆向きに影響します。どの入力をどれだけ重く見るかを、重みが決めています。"
+        },
+        {
+          "type": "h",
+          "text": "層を重ねる"
+        },
+        {
+          "type": "p",
+          "text": "この小さな計算を横にたくさん並べたものを、層と呼びます。ある層の出力は、次の層の入力になります。層を何段も重ねると、前の層が見つけた特徴を組み合わせて、より複雑な特徴を表せるようになります。層を深く重ねることから、ディープラーニングと呼ばれます。"
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "type": "flow",
+            "steps": [
+              {
+                "id": "a",
+                "label": "入力（ベクトル）",
+                "kind": "terminal"
+              },
+              {
+                "id": "b",
+                "label": "層1：掛けて足す"
+              },
+              {
+                "id": "c",
+                "label": "層2：掛けて足す"
+              },
+              {
+                "id": "d",
+                "label": "…（何段も重ねる）"
+              },
+              {
+                "id": "e",
+                "label": "出力（点数）",
+                "kind": "terminal"
+              }
+            ],
+            "caption": "数の並びを受け取り、層を通るたびに作り変えて、最後に出力を出します。"
+          }
+        },
+        {
+          "type": "note",
+          "kind": "pitfall",
+          "text": "「掛けて足す」だけを重ねても、まとめると1回の「掛けて足す」と同じになってしまいます。層の間に簡単な変換（活性化関数）をはさむことで、複雑な関係を表せるようになります。"
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "LLM の「パラメータが数十億〜数兆」というのは、主にこの重みなどの数のことです。第3章の埋め込みの表の数値も、その中に含まれます。"
+        }
+      ],
+      "surfaces": [],
+      "status": "ga",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Introduction to Large Language Models（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm"
+        },
+        {
+          "title": "Google Machine Learning Crash Course：Neural networks: Nodes and hidden layers（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers"
+        }
+      ],
+      "checkedAt": "2026-11-15",
+      "verification": {
+        "status": "doc-verified",
+        "note": "2026-11-15 別のエージェントが参考資料と照合し、指摘を反映"
+      },
+      "tryIds": [],
+      "dictIds": []
+    },
+    {
+      "id": "k04-02",
+      "title": "4.2 損失：ずれを数値にする",
+      "points": [
+        "損失は、モデルの予測が正解からどれだけずれているかを表す数値",
+        "LLMでは、文章の実際の「次のトークン」が正解になる",
+        "正解を人が用意しなくてよいので、大量の文章をそのまま使える"
+      ],
+      "digest": {
+        "text": "学習するには、モデルの出力がどれくらい良いか悪いかを、数値で測る必要があります。この数値を損失と呼び、小さいほど良い予測です。LLM の学習では、文章を途中まで入力し、実際に次に来るトークンを正解とします。モデルが正解のトークンに高い確率を付けていれば損失は小さく、低い確率しか付けていなければ損失は大きくなります。正解は文章そのものから得られるので、人が答えを用意する必要がありません。",
+        "keys": [
+          "損失：予測と正解のずれ。小さいほど良い",
+          "正解のトークンに付けた確率が低いほど、損失は大きい",
+          "正解は文章そのもの（自己教師あり学習）"
+        ]
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "学習とは、パラメータを「良くなる向き」に調整することでした。そのためには、まず「いまどれくらい悪いか」を数値で測る必要があります。この数値を損失と呼びます。損失が小さいほど、良い予測です。"
+        },
+        {
+          "type": "h",
+          "text": "LLM の場合"
+        },
+        {
+          "type": "p",
+          "text": "LLM の学習では、手元の文章を途中で切って入力し、次のトークンの確率を出させます。そして、文章の中で実際に次に来ているトークンを正解とします。"
+        },
+        {
+          "type": "table",
+          "table": {
+            "header": [
+              "モデルが正解に付けた確率",
+              "損失",
+              "意味"
+            ],
+            "rows": [
+              [
+                "高い（例：90%）",
+                "小さい",
+                "ほぼ当たっている"
+              ],
+              [
+                "中くらい（例：30%）",
+                "中くらい",
+                "まだ直す余地がある"
+              ],
+              [
+                "低い（例：1%）",
+                "大きい",
+                "大きく外れている"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "p",
+          "text": "たとえば「日本の首都は東京です」という文章なら、「日本の首都は」まで入力して、「東京」に付いた確率を見ます。確率が低ければ、損失は大きくなります。"
+        },
+        {
+          "type": "h",
+          "text": "正解を人が用意しなくてよい"
+        },
+        {
+          "type": "p",
+          "text": "この方法の良いところは、正解が文章そのものに含まれていることです。人が1つずつ答えを付ける必要がないので、本や記事などの大量の文章を、そのまま学習に使えます。このような学習を、自己教師あり学習と呼びます。"
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "1つの文章から、たくさんの練習問題が作れます。「日本」の次は？「日本の」の次は？「日本の首都」の次は？というように、切る場所を変えるだけで問題になるからです。"
+        }
+      ],
+      "surfaces": [],
+      "status": "ga",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Introduction to Large Language Models（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm"
+        },
+        {
+          "title": "Google Machine Learning Crash Course：Neural networks（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks"
+        },
+        {
+          "title": "Google for Developers：Machine Learning Glossary（英語）",
+          "url": "https://developers.google.com/machine-learning/glossary"
+        }
+      ],
+      "checkedAt": "2026-11-15",
+      "verification": {
+        "status": "doc-verified",
+        "note": "2026-11-15 別のエージェントが参考資料と照合し、指摘を反映"
+      },
+      "tryIds": [],
+      "dictIds": []
+    },
+    {
+      "id": "k04-03",
+      "title": "4.3 勾配降下：坂を下るように直す",
+      "points": [
+        "損失が小さくなる向きへ、パラメータを少しだけ動かす。これをくり返す",
+        "動かす向きは、損失の「傾き」（勾配）から分かる",
+        "1回に動かす幅を決めるのが学習率。大きすぎても小さすぎてもうまくいかない"
+      ],
+      "digest": {
+        "text": "損失を小さくするために、パラメータを少し動かしたら損失がどう変わるか、つまり傾き（勾配）を調べます。そして、損失が下がる向きへ、パラメータを少しだけ動かします。これを何度もくり返して、損失の小さい場所を探す方法を、勾配降下法と呼びます。1回に動かす幅を決める設定が学習率です。小さすぎると時間がかかり、大きすぎると行き過ぎて、かえって損失が増えることもあります。",
+        "keys": [
+          "勾配：パラメータを動かしたときの、損失の傾き",
+          "勾配降下法：下る向きへ少しずつ動かす",
+          "学習率：1回に動かす幅"
+        ]
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "損失が分かったら、それが小さくなるようにパラメータを直します。しかし、数十億のパラメータの、ちょうど良い値を一度に計算することはできません。そこで、少しずつ直すことをくり返します。"
+        },
+        {
+          "type": "p",
+          "text": "霧の中で、山を下りる場面を想像してください。遠くは見えませんが、足元の傾きは分かります。下っている向きへ1歩進み、また足元の傾きを確かめて、1歩進みます。これをくり返すと、谷に近づいていきます。"
+        },
+        {
+          "type": "demo",
+          "demo": "descent"
+        },
+        {
+          "type": "steps",
+          "title": "勾配降下法の1回分",
+          "items": [
+            "手元の文章で予測をさせて、損失を計算する",
+            "それぞれのパラメータについて、損失の傾き（勾配）を求める",
+            "損失が下がる向きへ、学習率に応じた幅だけ、パラメータを動かす"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "学習率"
+        },
+        {
+          "type": "table",
+          "table": {
+            "header": [
+              "学習率",
+              "起こること"
+            ],
+            "rows": [
+              [
+                "小さすぎる",
+                "進みが遅く、学習に時間がかかる"
+              ],
+              [
+                "ほどよい",
+                "着実に谷へ近づく"
+              ],
+              [
+                "大きすぎる",
+                "谷を飛び越えて行ったり来たりする。ひどいと、離れていく"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "kind": "pitfall",
+          "text": "デモの坂は谷が1つだけですが、本物のモデルの損失は、数十億のパラメータに対する、とても複雑な地形です。それでも「足元の傾きを見て、下る向きへ少し動かす」という考え方は同じです。"
+        }
+      ],
+      "surfaces": [],
+      "status": "ga",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Gradient descent（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent"
+        },
+        {
+          "title": "Google Machine Learning Crash Course：Neural networks（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks"
+        },
+        {
+          "title": "Google Machine Learning Crash Course：Linear regression: Hyperparameters（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters"
+        }
+      ],
+      "checkedAt": "2026-11-15",
+      "verification": {
+        "status": "doc-verified",
+        "note": "2026-11-15 別のエージェントが参考資料と照合し、指摘を反映"
+      },
+      "tryIds": [],
+      "dictIds": []
+    },
+    {
+      "id": "k04-04",
+      "title": "4.4 誤差逆伝播と、大規模な学習",
+      "points": [
+        "誤差逆伝播は、すべてのパラメータの傾きを、出力側からさかのぼって効率よく求める方法",
+        "文章を小分けにして、予測 → 損失 → 調整を膨大な回数くり返す",
+        "大規模なモデルの学習には、多数の計算装置（GPUなど）と長い時間がかかる"
+      ],
+      "digest": {
+        "text": "勾配降下法を使うには、すべてのパラメータについて、損失の傾きを求める必要があります。誤差逆伝播は、出力のずれを、出力側の層から入力側の層へとさかのぼりながら、それぞれのパラメータがずれにどれだけ関わったかを効率よく計算する方法です。実際の学習では、文章を小分けにして、予測・損失の計算・パラメータの調整を、膨大な回数くり返します。大規模なモデルでは、多数の計算装置を使って長い時間がかかります。",
+        "keys": [
+          "誤差逆伝播：出力側からさかのぼって、傾きをまとめて求める",
+          "小分けのデータ（ミニバッチ）でくり返す",
+          "学習には大きな計算資源が要る"
+        ]
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": "勾配降下法には、すべてのパラメータの傾きが必要です。パラメータを1つずつ動かして損失の変化を確かめる方法では、数十億回の計算が要り、とても間に合いません。"
+        },
+        {
+          "type": "h",
+          "text": "誤差逆伝播"
+        },
+        {
+          "type": "p",
+          "text": "誤差逆伝播（バックプロパゲーション）は、傾きを効率よく求める方法です。まず、入力から出力に向かって計算して、損失を求めます。次に、出力側の層から入力側の層へとさかのぼりながら、「このずれに、それぞれのパラメータがどれだけ関わったか」を順に計算します。1回さかのぼるだけで、すべてのパラメータの傾きが求まります。"
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "type": "flow",
+            "steps": [
+              {
+                "id": "a",
+                "label": "入力から出力へ計算"
+              },
+              {
+                "id": "b",
+                "label": "損失を計算"
+              },
+              {
+                "id": "c",
+                "label": "出力側からさかのぼって傾きを求める"
+              },
+              {
+                "id": "d",
+                "label": "パラメータを少し動かす",
+                "next": [
+                  {
+                    "to": "a",
+                    "label": "次のデータで、くり返す"
+                  }
+                ]
+              }
+            ],
+            "caption": "学習の1回分。これを膨大な回数くり返します。"
+          }
+        },
+        {
+          "type": "h",
+          "text": "大規模な学習"
+        },
+        {
+          "type": "list",
+          "items": [
+            "学習用の文章を小分け（ミニバッチ）にして、1つ分ごとにパラメータを調整する",
+            "大量の「掛けて足す」計算を同時に行うのが得意な計算装置（GPU など）を、多数使う",
+            "大規模なモデルでは、学習に長い期間と、大きな費用・電力がかかる"
+          ]
+        },
+        {
+          "type": "note",
+          "kind": "tip",
+          "text": "学習に大きな計算資源が要るため、大規模なモデルを一から作れる組織は限られます。一方、出来上がったモデルを使う推論は、1回あたりで見れば、学習よりずっと少ない計算で済みます。ただし、多くの人が使うので、全体では推論にも大きな計算と電力が使われます。"
+        },
+        {
+          "type": "note",
+          "kind": "pitfall",
+          "text": "学習の目的は、学習に使った文章を丸暗記することではなく、初めて見る文章でも続きを上手に予測できるようになることです。学習データにだけ合いすぎて、新しいデータでうまくいかなくなることを、過学習と呼びます。"
+        }
+      ],
+      "surfaces": [],
+      "status": "ga",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Backpropagation（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation"
+        },
+        {
+          "title": "Google Machine Learning Crash Course：LLMs: What's a large language model?（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+        },
+        {
+          "title": "Google Machine Learning Crash Course：Overfitting（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+        }
+      ],
+      "checkedAt": "2026-11-15",
+      "verification": {
+        "status": "doc-verified",
+        "note": "2026-11-15 別のエージェントが参考資料と照合し、指摘を反映"
+      },
+      "tryIds": [],
+      "dictIds": []
+    }
+  ]
+}

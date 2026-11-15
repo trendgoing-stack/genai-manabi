@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "u07",
+  "questions": [
+    {
+      "id": "u07-01-q1",
+      "sectionId": "u07-01",
+      "question": "コンテキストウィンドウの説明として、適切なものはどれか。",
+      "choices": [
+        "モデルが一度に見ることのできる、トークンの範囲",
+        "モデルが学習に使った、文章の全体",
+        "モデルの中にある、調整できる数値の集まり",
+        "モデルが出力できる、トークンの種類の一覧"
+      ],
+      "answer": 0,
+      "explanation": "コンテキストウィンドウは、モデルが一度に見られるトークンの範囲です。学習データ、パラメータ、語彙とは別のものです。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Context windows（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+        }
+      ]
+    },
+    {
+      "id": "u07-01-q2",
+      "sectionId": "u07-01",
+      "question": "コンテキストウィンドウに含まれるものの説明として、適切なものはどれか。",
+      "choices": [
+        "利用者が入力した今回の質問だけ",
+        "学習で読んだ文章のうち、質問に関係するもの",
+        "指示・会話の履歴・資料に加えて、モデルが出力する文章も含まれる",
+        "モデルのパラメータのうち、今回使う部分"
+      ],
+      "answer": 2,
+      "explanation": "指示、会話の履歴、添付した資料、今回の質問、そしてモデルが出力していく文章が、すべてコンテキストウィンドウに入ります。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Context windows（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+        }
+      ]
+    },
+    {
+      "id": "u07-02-q1",
+      "sectionId": "u07-02",
+      "question": "チャットで、モデルが前の発言を踏まえて答えられる理由はどれか。",
+      "choices": [
+        "モデルが、発言のたびに学習し直しているから",
+        "アプリが、それまでの会話をまとめて、毎回モデルに渡しているから",
+        "モデルの中に、利用者ごとの記録が書き込まれるから",
+        "前の発言が、語彙に追加されるから"
+      ],
+      "answer": 1,
+      "explanation": "モデルそのものは前の発言を覚えていません。アプリが会話の履歴をまとめて、新しい発言と一緒に毎回渡しています。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Context windows（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+        }
+      ]
+    },
+    {
+      "id": "u07-02-q2",
+      "sectionId": "u07-02",
+      "question": "会話が長くなるほど、応答に時間がかかるようになることがある理由はどれか。",
+      "choices": [
+        "モデルのパラメータが、会話のたびに増えるから",
+        "語彙が増えて、トークンに分けるのが難しくなるから",
+        "温度が、会話のたびに高くなるから",
+        "毎回、それまでの会話の全文を読むので、読む量が増えるから"
+      ],
+      "answer": 3,
+      "explanation": "会話の全文を毎回渡すので、会話が長いほど、モデルが読むトークンの量が増えます。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Context windows（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+        }
+      ]
+    },
+    {
+      "id": "u07-03-q1",
+      "sectionId": "u07-03",
+      "question": "長い会話で、最初に伝えた条件が守られなくなったときの対処として、適切なものはどれか。",
+      "choices": [
+        "同じ質問を、何も変えずにくり返す",
+        "温度を上げるように、モデルに頼む",
+        "新しい会話を始めるか、大事な条件をもう一度書く",
+        "学習し直すように、モデルに頼む"
+      ],
+      "answer": 2,
+      "explanation": "古い発言が窓から外れたり、要約で細部が抜けたりしている可能性があります。新しい会話を始めるか、条件を書き直すのが有効です。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Context windows（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+        }
+      ]
+    },
+    {
+      "id": "u07-03-q2",
+      "sectionId": "u07-03",
+      "question": "とても長い入力を渡したときに、報告されている傾向はどれか。",
+      "choices": [
+        "途中にある情報が、最初や最後の近くの情報より使われにくくなる",
+        "最初にある情報だけが、必ず無視される",
+        "入力が長いほど、すべての情報が正確に使われる",
+        "入力の言語が、自動で英語に変わる"
+      ],
+      "answer": 0,
+      "explanation": "入力がとても長いとき、途中にある情報が使われにくくなる傾向が、研究で報告されています。程度はモデルや場面によって違います。",
+      "sources": [
+        {
+          "title": "Liu ほか「Lost in the Middle: How Language Models Use Long Contexts」（2023年・英語）",
+          "url": "https://arxiv.org/abs/2307.03172"
+        }
+      ]
+    },
+    {
+      "id": "u07-04-q1",
+      "sectionId": "u07-04",
+      "question": "システムプロンプトの説明として、適切なものはどれか。",
+      "choices": [
+        "利用者が、会話の最後に書くお礼の言葉",
+        "提供者やアプリが用意して、会話の先頭に置かれる指示",
+        "モデルが、学習の途中で自分で作る文章",
+        "モデルが出力した文章を、検査するプログラム"
+      ],
+      "answer": 1,
+      "explanation": "システムプロンプトは、サービスの提供者やアプリが用意し、会話の先頭に置かれる指示です。役割や口調、決まりなどが書かれています。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Prompt engineering overview（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+        },
+        {
+          "title": "Claude Platform Docs：Prompting best practices（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        }
+      ]
+    },
+    {
+      "id": "u07-04-q2",
+      "sectionId": "u07-04",
+      "question": "会話をまたいで名前や好みを覚えている「記憶」の機能のしくみとして、適切なものはどれか。",
+      "choices": [
+        "会話のたびに、モデルのパラメータを書き換えている",
+        "モデルの語彙に、利用者の名前を追加している",
+        "利用者ごとに、別々のモデルを学習している",
+        "保存しておいた内容を、新しい会話の入力に足して渡している"
+      ],
+      "answer": 3,
+      "explanation": "記憶の機能は、覚えておく内容を文章として保存し、新しい会話の入力に足して渡しています。モデルのパラメータは変わっていません。",
+      "sources": [
+        {
+          "title": "Claude Platform Docs：Context windows（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+        },
+        {
+          "title": "Claude Platform Docs：Prompting best practices（英語）",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        }
+      ]
+    }
+  ]
+}

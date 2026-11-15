@@ -1,0 +1,854 @@
+{
+  "schemaVersion": 1,
+  "terms": [
+    {
+      "id": "g-generative-ai",
+      "term": "生成AI",
+      "reading": "せいせいえーあい",
+      "aliases": [
+        "生成的人工知能",
+        "Generative AI"
+      ],
+      "definition": "学習したデータの傾向をもとに、文章・画像・音声などを新しく作り出すAI。",
+      "related": [
+        "g-llm",
+        "g-deep-learning"
+      ]
+    },
+    {
+      "id": "g-machine-learning",
+      "term": "機械学習",
+      "reading": "きかいがくしゅう",
+      "aliases": [
+        "machine learning"
+      ],
+      "definition": "人が規則を書く代わりに、たくさんの例（データ）から、コンピュータ自身に規則を見つけさせる方法。",
+      "related": [
+        "g-deep-learning",
+        "g-parameter"
+      ]
+    },
+    {
+      "id": "g-deep-learning",
+      "term": "ディープラーニング",
+      "reading": "でぃーぷらーにんぐ",
+      "aliases": [
+        "深層学習",
+        "deep learning"
+      ],
+      "definition": "ニューラルネットワークを何層も重ねて行う機械学習の方法。生成AIの土台になっている。",
+      "related": [
+        "g-neural-network",
+        "g-machine-learning"
+      ]
+    },
+    {
+      "id": "g-neural-network",
+      "term": "ニューラルネットワーク",
+      "reading": "にゅーらるねっとわーく",
+      "aliases": [
+        "neural network"
+      ],
+      "definition": "数値を受け取り、重みを掛けて足し合わせる小さな計算を、網の目のように大量につないだ計算のしくみ。",
+      "related": [
+        "g-parameter",
+        "g-deep-learning"
+      ]
+    },
+    {
+      "id": "g-llm",
+      "term": "大規模言語モデル",
+      "reading": "だいきぼげんごもでる",
+      "aliases": [
+        "LLM",
+        "Large Language Model"
+      ],
+      "definition": "主に、大量の文章で次に来る言葉を予測する練習をして作られたモデル。文章を扱う生成AIの中心になっている。",
+      "related": [
+        "g-token",
+        "g-parameter"
+      ]
+    },
+    {
+      "id": "g-parameter",
+      "term": "パラメータ",
+      "reading": "ぱらめーた",
+      "aliases": [
+        "parameter"
+      ],
+      "definition": "モデルの中にある、調整できる数値。ニューラルネットワークの重みなどがこれにあたる。学習では、この数値を少しずつ変えて、望ましい出力が出るようにする。",
+      "related": [
+        "g-training",
+        "g-neural-network"
+      ]
+    },
+    {
+      "id": "g-training",
+      "term": "学習",
+      "reading": "がくしゅう",
+      "aliases": [
+        "訓練",
+        "training"
+      ],
+      "definition": "例に合う出力が出るように、モデルのパラメータを調整する作業。モデルを作る段階で行う。",
+      "related": [
+        "g-inference",
+        "g-parameter"
+      ],
+      "noAutoLink": true
+    },
+    {
+      "id": "g-inference",
+      "term": "推論",
+      "reading": "すいろん",
+      "aliases": [
+        "inference"
+      ],
+      "definition": "学習済みのモデルを使って、新しい入力に対する出力を得ること。利用者が使っているときは、この段階にあたる。",
+      "related": [
+        "g-training"
+      ],
+      "noAutoLink": true
+    },
+    {
+      "id": "g-prompt",
+      "term": "プロンプト",
+      "reading": "ぷろんぷと",
+      "aliases": [
+        "prompt"
+      ],
+      "definition": "生成AIに入力する指示や質問、材料となる文章のこと。",
+      "related": [
+        "g-llm"
+      ]
+    },
+    {
+      "id": "g-hallucination",
+      "term": "ハルシネーション",
+      "reading": "はるしねーしょん",
+      "aliases": [
+        "hallucination",
+        "幻覚"
+      ],
+      "definition": "生成AIが、事実と違う内容を、もっともらしい文章で出力してしまう現象。",
+      "related": [
+        "g-llm"
+      ]
+    },
+    {
+      "id": "g-token",
+      "term": "トークン",
+      "reading": "とーくん",
+      "aliases": [
+        "token"
+      ],
+      "definition": "モデルが文章を扱うときの単位。単語、単語の一部、1文字などになり、それぞれに番号（ID）が付いている。",
+      "related": [
+        "g-tokenizer",
+        "g-vocabulary"
+      ]
+    },
+    {
+      "id": "g-tokenizer",
+      "term": "トークナイザー",
+      "reading": "とーくないざー",
+      "aliases": [
+        "tokenizer"
+      ],
+      "definition": "文章をトークンに分け、番号（ID）に置き換える道具。モデルごとに違うものが使われる。",
+      "related": [
+        "g-token",
+        "g-vocabulary",
+        "g-bpe"
+      ]
+    },
+    {
+      "id": "g-vocabulary",
+      "term": "語彙",
+      "reading": "ごい",
+      "aliases": [
+        "ボキャブラリー",
+        "vocabulary"
+      ],
+      "definition": "トークナイザーが使えるトークンの一覧。ふつう数万から数十万の大きさで、学習データから作る。",
+      "related": [
+        "g-tokenizer",
+        "g-bpe"
+      ]
+    },
+    {
+      "id": "g-bpe",
+      "term": "BPE",
+      "reading": "びーぴーいー",
+      "aliases": [
+        "Byte-Pair Encoding",
+        "バイトペア符号化"
+      ],
+      "definition": "よく隣り合う並びを1つのトークンにまとめる操作をくり返して、語彙を作る方法。",
+      "related": [
+        "g-vocabulary",
+        "g-subword"
+      ]
+    },
+    {
+      "id": "g-subword",
+      "term": "サブワード",
+      "reading": "さぶわーど",
+      "aliases": [
+        "subword"
+      ],
+      "definition": "単語をさらに分けた部品。よく使う単語はそのまま1つ、めずらしい単語は複数の部品で表す。現在の多くのトークナイザーは、この単位で文章を分ける。",
+      "related": [
+        "g-token",
+        "g-bpe"
+      ]
+    },
+    {
+      "id": "g-probability-distribution",
+      "term": "確率分布",
+      "reading": "かくりつぶんぷ",
+      "aliases": [],
+      "definition": "候補のそれぞれに確率を割り当てた一覧。合計は100%になる。LLM は、次のトークンの確率分布を出力する。",
+      "related": [
+        "g-sampling",
+        "g-softmax"
+      ]
+    },
+    {
+      "id": "g-logit",
+      "term": "ロジット",
+      "reading": "ろじっと",
+      "aliases": [
+        "logit"
+      ],
+      "definition": "モデルが各トークンに付ける、確率に直す前の点数。大きいほど、次に来やすいことを表す。",
+      "related": [
+        "g-softmax"
+      ]
+    },
+    {
+      "id": "g-softmax",
+      "term": "ソフトマックス",
+      "reading": "そふとまっくす",
+      "aliases": [
+        "softmax"
+      ],
+      "definition": "点数の一覧を、すべて0以上で合計が100%になる確率の一覧に直す計算。",
+      "related": [
+        "g-logit",
+        "g-probability-distribution"
+      ]
+    },
+    {
+      "id": "g-sampling",
+      "term": "サンプリング",
+      "reading": "さんぷりんぐ",
+      "aliases": [
+        "sampling"
+      ],
+      "definition": "確率分布に従って、くじ引きのように次のトークンを1つ選ぶこと。",
+      "related": [
+        "g-temperature",
+        "g-top-p"
+      ]
+    },
+    {
+      "id": "g-temperature",
+      "term": "温度",
+      "reading": "おんど",
+      "aliases": [
+        "temperature"
+      ],
+      "definition": "次のトークンを選ぶときの、ばらつきを調整する設定。低いと確率の高い候補にかたより、高いと多様になる。",
+      "related": [
+        "g-sampling",
+        "g-top-p"
+      ]
+    },
+    {
+      "id": "g-top-p",
+      "term": "top-p",
+      "reading": "とっぷぴー",
+      "aliases": [
+        "nucleus sampling"
+      ],
+      "definition": "確率の高い順に候補を足していき、合計が決めた値に達するまでの候補だけから選ぶ方法。",
+      "related": [
+        "g-sampling",
+        "g-temperature"
+      ]
+    },
+    {
+      "id": "g-autoregressive",
+      "term": "自己回帰",
+      "reading": "じこかいき",
+      "aliases": [
+        "autoregressive"
+      ],
+      "definition": "自分が出力したトークンを入力の末尾に足し、それを使って次のトークンを予測することをくり返す、文章の作り方。",
+      "related": [
+        "g-token",
+        "g-sampling"
+      ]
+    },
+    {
+      "id": "g-embedding",
+      "term": "埋め込み",
+      "reading": "うめこみ",
+      "aliases": [
+        "エンベディング",
+        "embedding"
+      ],
+      "definition": "トークンなどを、意味を表す数の並び（ベクトル）で表したもの。意味の近いものは、近いベクトルになる。",
+      "related": [
+        "g-vector",
+        "g-token"
+      ]
+    },
+    {
+      "id": "g-vector",
+      "term": "ベクトル",
+      "reading": "べくとる",
+      "aliases": [
+        "vector"
+      ],
+      "definition": "数を並べたもの。空間の中の点や向きを表すと考えることができる。",
+      "related": [
+        "g-embedding"
+      ]
+    },
+    {
+      "id": "g-positional-encoding",
+      "term": "位置エンコーディング",
+      "reading": "いちえんこーでぃんぐ",
+      "aliases": [
+        "位置埋め込み",
+        "positional encoding"
+      ],
+      "definition": "トークンが文の何番目にあるかをモデルに伝えるための、位置の情報。ベクトルに足す方式のほか、注意の計算の中で加える方式もある。",
+      "related": [
+        "g-embedding",
+        "g-transformer"
+      ]
+    },
+    {
+      "id": "g-activation",
+      "term": "活性化関数",
+      "reading": "かっせいかかんすう",
+      "aliases": [
+        "activation function"
+      ],
+      "definition": "ニューラルネットワークで、掛けて足した結果に行う簡単な変換。これをはさむことで、複雑な関係を表せるようになる。",
+      "related": [
+        "g-neural-network"
+      ]
+    },
+    {
+      "id": "g-loss",
+      "term": "損失",
+      "reading": "そんしつ",
+      "aliases": [
+        "損失関数",
+        "loss"
+      ],
+      "definition": "モデルの予測が、正解からどれだけずれているかを表す数値。小さいほど良く、学習ではこれを小さくする。",
+      "related": [
+        "g-gradient-descent",
+        "g-training"
+      ]
+    },
+    {
+      "id": "g-self-supervised",
+      "term": "自己教師あり学習",
+      "reading": "じこきょうしありがくしゅう",
+      "aliases": [
+        "self-supervised learning"
+      ],
+      "definition": "正解を人が用意せず、データそのものから正解を作って学習する方法。LLM では、文章の実際の次のトークンが正解になる。",
+      "related": [
+        "g-pretraining",
+        "g-loss"
+      ]
+    },
+    {
+      "id": "g-gradient",
+      "term": "勾配",
+      "reading": "こうばい",
+      "aliases": [
+        "gradient"
+      ],
+      "definition": "パラメータを少し動かしたときに、損失がどちら向きにどれだけ変わるかを表す傾き。",
+      "related": [
+        "g-gradient-descent",
+        "g-backprop"
+      ]
+    },
+    {
+      "id": "g-gradient-descent",
+      "term": "勾配降下法",
+      "reading": "こうばいこうかほう",
+      "aliases": [
+        "勾配降下",
+        "gradient descent"
+      ],
+      "definition": "損失の傾き（勾配）を調べ、損失が下がる向きへパラメータを少しずつ動かすことをくり返す、学習の方法。",
+      "related": [
+        "g-gradient",
+        "g-learning-rate"
+      ]
+    },
+    {
+      "id": "g-learning-rate",
+      "term": "学習率",
+      "reading": "がくしゅうりつ",
+      "aliases": [
+        "learning rate"
+      ],
+      "definition": "勾配降下法で、1回にパラメータを動かす幅を決める設定。大きすぎても小さすぎても、学習がうまく進まない。",
+      "related": [
+        "g-gradient-descent"
+      ]
+    },
+    {
+      "id": "g-backprop",
+      "term": "誤差逆伝播",
+      "reading": "ごさぎゃくでんぱ",
+      "aliases": [
+        "誤差逆伝播法",
+        "バックプロパゲーション",
+        "backpropagation"
+      ],
+      "definition": "出力のずれを、出力側の層から入力側へさかのぼりながら、すべてのパラメータの傾きを効率よく求める方法。",
+      "related": [
+        "g-gradient",
+        "g-gradient-descent"
+      ]
+    },
+    {
+      "id": "g-overfitting",
+      "term": "過学習",
+      "reading": "かがくしゅう",
+      "aliases": [
+        "overfitting"
+      ],
+      "definition": "学習データにだけ合いすぎて、初めて見るデータでうまく予測できなくなること。",
+      "related": [
+        "g-training"
+      ]
+    },
+    {
+      "id": "g-gpu",
+      "term": "GPU",
+      "reading": "じーぴーゆー",
+      "aliases": [
+        "Graphics Processing Unit"
+      ],
+      "definition": "大量の単純な計算を同時に行うのが得意な計算装置。もとは画像の表示用で、ニューラルネットワークの学習と推論に広く使われる。",
+      "related": [
+        "g-training"
+      ]
+    },
+    {
+      "id": "g-transformer",
+      "term": "Transformer",
+      "reading": "とらんすふぉーまー",
+      "aliases": [
+        "トランスフォーマー"
+      ],
+      "definition": "2017年に発表されたニューラルネットワークの構造。注意機構を中心にしていて、現在の LLM のほとんどが土台にしている。",
+      "related": [
+        "g-attention",
+        "g-llm"
+      ]
+    },
+    {
+      "id": "g-attention",
+      "term": "注意機構",
+      "reading": "ちゅういきこう",
+      "aliases": [
+        "アテンション",
+        "attention",
+        "自己注意"
+      ],
+      "definition": "それぞれのトークンが、ほかのどのトークンをどれだけ参考にするかを計算し、重みに応じて情報を取り込むしくみ。",
+      "related": [
+        "g-transformer",
+        "g-multi-head"
+      ]
+    },
+    {
+      "id": "g-multi-head",
+      "term": "マルチヘッド注意",
+      "reading": "まるちへっどちゅうい",
+      "aliases": [
+        "multi-head attention"
+      ],
+      "definition": "1つの層の中で、複数の注意を並行して行うこと。言葉どうしの、違う観点の関係を同時にとらえる。",
+      "related": [
+        "g-attention"
+      ]
+    },
+    {
+      "id": "g-rnn",
+      "term": "RNN",
+      "reading": "あーるえぬえぬ",
+      "aliases": [
+        "再帰型ニューラルネットワーク"
+      ],
+      "definition": "文章を先頭から1つずつ順番に処理する、ニューラルネットワークの構造。Transformer より前に、言葉の処理でよく使われた。",
+      "related": [
+        "g-transformer"
+      ]
+    },
+    {
+      "id": "g-pretraining",
+      "term": "事前学習",
+      "reading": "じぜんがくしゅう",
+      "aliases": [
+        "pre-training"
+      ],
+      "definition": "大量の文章を使って、次のトークンの予測を学ぶ、最初の段階の学習。言葉と知識の土台ができる。",
+      "related": [
+        "g-fine-tuning",
+        "g-self-supervised"
+      ]
+    },
+    {
+      "id": "g-fine-tuning",
+      "term": "ファインチューニング",
+      "reading": "ふぁいんちゅーにんぐ",
+      "aliases": [
+        "fine-tuning",
+        "微調整"
+      ],
+      "definition": "事前学習を終えたモデルに、目的に合わせて追加の学習を行うこと。",
+      "related": [
+        "g-pretraining",
+        "g-rlhf"
+      ]
+    },
+    {
+      "id": "g-rlhf",
+      "term": "RLHF",
+      "reading": "あーるえるえいちえふ",
+      "aliases": [
+        "人間のフィードバックによる強化学習"
+      ],
+      "definition": "モデルの応答を人が評価し、その評価をもとに、良いと評価される応答が出やすくなるようモデルを調整する方法。",
+      "related": [
+        "g-fine-tuning"
+      ]
+    },
+    {
+      "id": "g-benchmark",
+      "term": "ベンチマーク",
+      "reading": "べんちまーく",
+      "aliases": [
+        "benchmark"
+      ],
+      "definition": "モデルの能力を比べるための、共通の問題集。解かせた結果の点数を、能力の目安にする。",
+      "related": [
+        "g-red-teaming"
+      ]
+    },
+    {
+      "id": "g-red-teaming",
+      "term": "レッドチーミング",
+      "reading": "れっどちーみんぐ",
+      "aliases": [
+        "red teaming"
+      ],
+      "definition": "わざと攻撃する側に立って、問題のある出力を引き出そうとし、モデルの弱点を探すテスト。",
+      "related": [
+        "g-benchmark"
+      ]
+    },
+    {
+      "id": "g-knowledge-cutoff",
+      "term": "知識のカットオフ",
+      "reading": "ちしきのかっとおふ",
+      "aliases": [
+        "knowledge cutoff",
+        "カットオフ"
+      ],
+      "definition": "モデルの学習データに含まれる情報が、いつまでのものかという区切りの時点。それより後の出来事は、検索などで補わない限り、モデルは知らない。",
+      "related": [
+        "g-pretraining"
+      ]
+    },
+    {
+      "id": "g-context-window",
+      "term": "コンテキストウィンドウ",
+      "reading": "こんてきすとういんどう",
+      "aliases": [
+        "context window",
+        "コンテキスト"
+      ],
+      "definition": "モデルが一度に見ることのできる、トークンの範囲。指示・会話の履歴・資料・出力が、すべてこの中に入る。",
+      "related": [
+        "g-token",
+        "g-system-prompt"
+      ]
+    },
+    {
+      "id": "g-system-prompt",
+      "term": "システムプロンプト",
+      "reading": "しすてむぷろんぷと",
+      "aliases": [
+        "system prompt"
+      ],
+      "definition": "会話の先頭に置かれる指示。サービスの提供者やアプリが用意し、役割・口調・決まりなどが書かれている。",
+      "related": [
+        "g-prompt",
+        "g-context-window"
+      ]
+    },
+    {
+      "id": "g-prompt-engineering",
+      "term": "プロンプトエンジニアリング",
+      "reading": "ぷろんぷとえんじにありんぐ",
+      "aliases": [
+        "prompt engineering"
+      ],
+      "definition": "望む応答を得るために、プロンプトの書き方を工夫すること。",
+      "related": [
+        "g-prompt",
+        "g-few-shot"
+      ]
+    },
+    {
+      "id": "g-few-shot",
+      "term": "few-shot",
+      "reading": "ふゅーしょっと",
+      "aliases": [
+        "フューショット",
+        "few-shot prompting"
+      ],
+      "definition": "プロンプトの中に、入力と望ましい出力の例をいくつか書いて、その型に合わせた応答を引き出す方法。",
+      "related": [
+        "g-prompt-engineering"
+      ]
+    },
+    {
+      "id": "g-rag",
+      "term": "RAG",
+      "reading": "らぐ",
+      "aliases": [
+        "検索拡張生成",
+        "Retrieval-Augmented Generation"
+      ],
+      "definition": "質問に関係する資料を探して、入力に足してから、応答を生成する方法。モデルが知らない情報を補える。",
+      "related": [
+        "g-chunk",
+        "g-embedding",
+        "g-vector-db"
+      ]
+    },
+    {
+      "id": "g-chunk",
+      "term": "チャンク",
+      "reading": "ちゃんく",
+      "aliases": [
+        "chunk"
+      ],
+      "definition": "RAG のために、資料を小分けにした、ひとまとまりの文章。",
+      "related": [
+        "g-rag"
+      ]
+    },
+    {
+      "id": "g-vector-db",
+      "term": "ベクトルデータベース",
+      "reading": "べくとるでーたべーす",
+      "aliases": [
+        "vector database"
+      ],
+      "definition": "埋め込みのベクトルを保存し、あるベクトルに近いものをすばやく探せるようにしたデータベース。",
+      "related": [
+        "g-rag",
+        "g-embedding"
+      ]
+    },
+    {
+      "id": "g-tool-use",
+      "term": "ツール呼び出し",
+      "reading": "つーるよびだし",
+      "aliases": [
+        "tool use",
+        "function calling",
+        "関数呼び出し"
+      ],
+      "definition": "モデルが「この道具を、この内容で使いたい」という決まった形の文章を出力し、アプリ（またはモデルを提供するサービスの側）が代わりに実行して、結果を入力に足すしくみ。",
+      "related": [
+        "g-agent"
+      ]
+    },
+    {
+      "id": "g-agent",
+      "term": "エージェント",
+      "reading": "えーじぇんと",
+      "aliases": [
+        "AI エージェント",
+        "AIエージェント",
+        "agent"
+      ],
+      "definition": "目的に向けて、道具の使用をくり返しながら、仕事を進めるしくみ。次の行動を、モデルが途中の結果に応じて決める。",
+      "related": [
+        "g-tool-use"
+      ]
+    },
+    {
+      "id": "g-prompt-injection",
+      "term": "プロンプトインジェクション",
+      "reading": "ぷろんぷといんじぇくしょん",
+      "aliases": [
+        "prompt injection"
+      ],
+      "definition": "モデルへの入力に紛れ込ませた指示によって、本来の指示や決まりとは違う動きをさせること。また、それをねらった攻撃。ウェブページやファイルなど、外から取り込んだ文章に指示が紛れている場合（間接的なもの）が、特に問題になる。",
+      "related": [
+        "g-agent",
+        "g-tool-use"
+      ]
+    },
+    {
+      "id": "g-pixel",
+      "term": "ピクセル",
+      "reading": "ぴくせる",
+      "aliases": [
+        "画素",
+        "pixel"
+      ],
+      "definition": "画像を作っている、小さな点。それぞれの色が、数で表されている。",
+      "related": [
+        "g-diffusion"
+      ]
+    },
+    {
+      "id": "g-diffusion",
+      "term": "拡散モデル",
+      "reading": "かくさんもでる",
+      "aliases": [
+        "diffusion model"
+      ],
+      "definition": "画像に混ざったノイズを予測して取り除くことを学んだモデル。ノイズだけの画像から、少しずつノイズを取り除いて、絵を作る。",
+      "related": [
+        "g-noise",
+        "g-seed"
+      ]
+    },
+    {
+      "id": "g-noise",
+      "term": "ノイズ",
+      "reading": "のいず",
+      "aliases": [
+        "noise"
+      ],
+      "definition": "でたらめな、ざらざらした乱れ。拡散モデルは、画像に混ぜたノイズを当てる練習をする。",
+      "related": [
+        "g-diffusion"
+      ]
+    },
+    {
+      "id": "g-seed",
+      "term": "シード",
+      "reading": "しーど",
+      "aliases": [
+        "seed",
+        "乱数シード"
+      ],
+      "definition": "生成の出発点になる、最初のノイズを決める数。同じプロンプトでも、シードが違えば違う絵になる。",
+      "related": [
+        "g-diffusion",
+        "g-noise"
+      ]
+    },
+    {
+      "id": "g-multimodal",
+      "term": "マルチモーダル",
+      "reading": "まるちもーだる",
+      "aliases": [
+        "multimodal"
+      ],
+      "definition": "文章・画像・音声など、複数の種類の情報を扱えること。",
+      "related": [
+        "g-patch"
+      ]
+    },
+    {
+      "id": "g-patch",
+      "term": "パッチ",
+      "reading": "ぱっち",
+      "aliases": [
+        "patch"
+      ],
+      "definition": "画像をモデルに渡すために分けた、小さな四角い区画。それぞれが1つのベクトルに変えられる。",
+      "related": [
+        "g-multimodal",
+        "g-vector"
+      ],
+      "noAutoLink": true
+    },
+    {
+      "id": "g-speech-recognition",
+      "term": "音声認識",
+      "reading": "おんせいにんしき",
+      "aliases": [
+        "speech recognition"
+      ],
+      "definition": "音声を、文章に変えること。",
+      "related": [
+        "g-speech-synthesis"
+      ]
+    },
+    {
+      "id": "g-speech-synthesis",
+      "term": "音声合成",
+      "reading": "おんせいごうせい",
+      "aliases": [
+        "speech synthesis",
+        "text-to-speech"
+      ],
+      "definition": "文章を、音声に変えること。",
+      "related": [
+        "g-speech-recognition"
+      ]
+    },
+    {
+      "id": "g-bias",
+      "term": "バイアス",
+      "reading": "ばいあす",
+      "aliases": [
+        "bias"
+      ],
+      "definition": "学習データに含まれる偏りが、モデルの出力に表れること。",
+      "related": [
+        "g-training"
+      ]
+    },
+    {
+      "id": "g-deepfake",
+      "term": "ディープフェイク",
+      "reading": "でぃーぷふぇいく",
+      "aliases": [
+        "deepfake"
+      ],
+      "definition": "実在の人物がしていないことをしているように見せる、本物そっくりに作られた偽の画像・映像・音声。",
+      "related": [
+        "g-watermark"
+      ]
+    },
+    {
+      "id": "g-watermark",
+      "term": "電子透かし",
+      "reading": "でんしすかし",
+      "aliases": [
+        "ウォーターマーク",
+        "watermark"
+      ],
+      "definition": "画像や音声などに埋め込む目印。生成AIでは、人には気づきにくい形で埋め込み、AIが作ったものかどうかを確かめる手がかりにする。",
+      "related": [
+        "g-deepfake"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "k04",
+  "questions": [
+    {
+      "id": "k04-01-q1",
+      "sectionId": "k04-01",
+      "question": "ニューラルネットワークの基本の計算として、適切なものはどれか。",
+      "choices": [
+        "入力の文章を、キーワードで検索する",
+        "入力の数を、大きい順に並べ替える",
+        "入力の数に重みを掛けて足し合わせ、簡単な変換をする",
+        "入力の数の中から、確率に従って1つ選ぶ"
+      ],
+      "answer": 2,
+      "explanation": "ニューラルネットワークは、入力に重みを掛けて足し合わせ、簡単な変換をして次へ渡す、という計算をたくさんつないだものです。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Neural networks: Nodes and hidden layers（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers"
+        }
+      ]
+    },
+    {
+      "id": "k04-01-q2",
+      "sectionId": "k04-01",
+      "question": "「LLM のパラメータが数十億ある」というときの、パラメータが指すものはどれか。",
+      "choices": [
+        "学習に使った文章の数",
+        "ニューラルネットワークの重みなど、学習で調整される数値",
+        "語彙に入っているトークンの数",
+        "一度に入力できるトークンの数"
+      ],
+      "answer": 1,
+      "explanation": "パラメータは、重みなどの、学習で調整される数値です。埋め込みの表の数値も含まれます。語彙の大きさや入力できる長さとは別のものです。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Neural networks: Nodes and hidden layers（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers"
+        }
+      ]
+    },
+    {
+      "id": "k04-02-q1",
+      "sectionId": "k04-02",
+      "question": "損失の説明として、適切なものはどれか。",
+      "choices": [
+        "モデルの予測が、正解からどれだけずれているかを表す数値",
+        "学習の途中で、使われなくなったパラメータの数",
+        "トークンに分けるときに、失われる文字の数",
+        "推論のときに、出力が途中で切れる割合"
+      ],
+      "answer": 0,
+      "explanation": "損失は、予測と正解のずれを表す数値で、小さいほど良い予測です。学習は、この損失を小さくするようにパラメータを調整します。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Introduction to Large Language Models（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm"
+        },
+        {
+          "title": "Google for Developers：Machine Learning Glossary（英語）",
+          "url": "https://developers.google.com/machine-learning/glossary"
+        }
+      ]
+    },
+    {
+      "id": "k04-02-q2",
+      "sectionId": "k04-02",
+      "question": "LLM の学習で、大量の文章をそのまま使える理由として、適切なものはどれか。",
+      "choices": [
+        "文章の長さが、すべて同じにそろえてあるから",
+        "人が、すべての文章に正解を書き込んであるから",
+        "学習では、正解と比べる必要がないから",
+        "文章の中の「実際の次のトークン」が、そのまま正解になるから"
+      ],
+      "answer": 3,
+      "explanation": "文章を途中で切れば、実際に次に来るトークンが正解になります。人が答えを付ける必要がないので、大量の文章を使えます（自己教師あり学習）。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Introduction to Large Language Models（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm"
+        },
+        {
+          "title": "Google for Developers：Machine Learning Glossary（英語）",
+          "url": "https://developers.google.com/machine-learning/glossary"
+        }
+      ]
+    },
+    {
+      "id": "k04-03-q1",
+      "sectionId": "k04-03",
+      "question": "勾配降下法の説明として、適切なものはどれか。",
+      "choices": [
+        "パラメータの最適な値を、1回の計算で求める方法",
+        "損失が下がる向きへ、パラメータを少しずつ動かすことをくり返す方法",
+        "損失が大きいデータを、学習から取り除く方法",
+        "パラメータを、でたらめに変えて、良かったものを残す方法"
+      ],
+      "answer": 1,
+      "explanation": "勾配降下法は、損失の傾き（勾配）を調べ、損失が下がる向きへパラメータを少しずつ動かすことをくり返します。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Gradient descent（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent"
+        },
+        {
+          "title": "Google Machine Learning Crash Course：Linear regression: Hyperparameters（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters"
+        }
+      ]
+    },
+    {
+      "id": "k04-03-q2",
+      "sectionId": "k04-03",
+      "question": "学習率を大きくしすぎたときに起こりやすいことはどれか。",
+      "choices": [
+        "1回に動かす幅が小さくなり、学習が進まなくなる",
+        "パラメータの数が増えて、モデルが大きくなる",
+        "損失の小さい場所を飛び越えて、損失が減らなくなる",
+        "学習に使う文章が、足りなくなる"
+      ],
+      "answer": 2,
+      "explanation": "学習率は1回に動かす幅です。大きすぎると、損失の小さい場所を飛び越えて行ったり来たりし、ひどいと損失が増えていきます。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Gradient descent（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent"
+        },
+        {
+          "title": "Google Machine Learning Crash Course：Linear regression: Hyperparameters（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters"
+        }
+      ]
+    },
+    {
+      "id": "k04-04-q1",
+      "sectionId": "k04-04",
+      "question": "誤差逆伝播の役割として、適切なものはどれか。",
+      "choices": [
+        "出力側からさかのぼって、すべてのパラメータの傾きを効率よく求める",
+        "学習に使う文章を、トークンに分ける",
+        "学習が終わったモデルを、利用者に配る",
+        "出力した文章の誤りを、自動で書き直す"
+      ],
+      "answer": 0,
+      "explanation": "誤差逆伝播は、出力のずれを出力側の層からさかのぼりながら、それぞれのパラメータの傾きをまとめて求める方法です。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Backpropagation（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation"
+        }
+      ]
+    },
+    {
+      "id": "k04-04-q2",
+      "sectionId": "k04-04",
+      "question": "過学習の説明として、適切なものはどれか。",
+      "choices": [
+        "学習を長く続けたために、計算装置が熱くなること",
+        "学習率が小さすぎて、学習がいつまでも終わらないこと",
+        "パラメータが多すぎて、モデルを保存できないこと",
+        "学習データにだけ合いすぎて、新しいデータでうまくいかなくなること"
+      ],
+      "answer": 3,
+      "explanation": "過学習は、学習データに合わせすぎた結果、初めて見るデータでうまく予測できなくなることです。学習の目的は丸暗記ではありません。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Neural networks（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks"
+        },
+        {
+          "title": "Google Machine Learning Crash Course：Overfitting（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+        }
+      ]
+    }
+  ]
+}

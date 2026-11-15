@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>生成AIまなび帳</title>
+  <meta name="description" content="生成AI（大規模言語モデルなど）のしくみを、解説・さわれるデモ・クイズで学ぶ学習アプリ。解説はすべてオリジナルです。">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14171f" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="生成AIまなび">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/views.css">
+</head>
+<body>
+  <button type="button" id="update-banner" class="update-banner" hidden>更新があります（タップで再読み込み）</button>
+  <main id="view" class="view"><p class="muted center">読み込み中…</p></main>
+  <div id="toast" class="toast-host" aria-live="polite"></div>
+  <nav id="tabbar" class="tabbar" aria-label="メインメニュー">
+    <a href="#/home" data-tab="home"><span class="tab-icon" aria-hidden="true">⌂</span>ホーム</a>
+    <a href="#/learn" data-tab="learn"><span class="tab-icon" aria-hidden="true">≡</span>学ぶ</a>
+    <a href="#/quiz" data-tab="quiz"><span class="tab-icon" aria-hidden="true">✎</span>演習</a>
+    <a href="#/records" data-tab="records"><span class="tab-icon" aria-hidden="true">▤</span>記録</a>
+    <a href="#/settings" data-tab="settings"><span class="tab-icon" aria-hidden="true">⚙</span>設定</a>
+  </nav>
+  <noscript><p style="padding:16px">このアプリの利用には JavaScript が必要です。</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

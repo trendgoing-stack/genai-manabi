@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "s14",
+  "questions": [
+    {
+      "id": "s14-01-q1",
+      "sectionId": "s14-01",
+      "question": "生成AIのバイアスが生じる主な理由はどれか。",
+      "choices": [
+        "モデルが、利用者の好みを学習し続けるから",
+        "計算装置の性能に、ばらつきがあるから",
+        "学習データに含まれる偏りを、モデルが取り込むから",
+        "プロンプトが、短すぎるから"
+      ],
+      "answer": 2,
+      "explanation": "モデルは学習データの傾向を学びます。データは人が作ったもので、社会にある偏りを含むため、それが出力に表れることがあります。",
+      "sources": [
+        {
+          "title": "NIST：AI Risk Management Framework（英語）",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        },
+        {
+          "title": "NIST：AI 600-1 Generative Artificial Intelligence Profile（英語・PDF）",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "s14-01-q2",
+      "sectionId": "s14-01",
+      "question": "生成AIの出力に対する考え方として、適切なものはどれか。",
+      "choices": [
+        "出力は中立で客観的な答えとは限らないので、別の見方がないかを考える",
+        "大量のデータで学習しているので、出力は常に中立である",
+        "偏りは調整で完全に取り除かれているので、気にしなくてよい",
+        "人の評価に関わる判断は、モデルに任せるほうが公平である"
+      ],
+      "answer": 0,
+      "explanation": "偏りは調整で減らされていますが、無くなってはいません。出力を中立な答えだと思い込まず、人が確かめます。",
+      "sources": [
+        {
+          "title": "総務省・経済産業省：AI事業者ガイドライン",
+          "url": "https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/20240419_report.html"
+        }
+      ]
+    },
+    {
+      "id": "s14-02-q1",
+      "sectionId": "s14-02",
+      "question": "ディープフェイクの説明として、適切なものはどれか。",
+      "choices": [
+        "モデルが、学習データをそのまま出力すること",
+        "本物そっくりに作られた、偽の画像・映像・音声のこと",
+        "モデルの層を、非常に深く重ねること",
+        "画像に、人には分からない目印を埋め込むこと"
+      ],
+      "answer": 1,
+      "explanation": "ディープフェイクは、実在の人物がしていないことをしているように見せる、本物そっくりの偽の画像・映像・音声です。",
+      "sources": [
+        {
+          "title": "C2PA：Coalition for Content Provenance and Authenticity（英語）",
+          "url": "https://c2pa.org/"
+        },
+        {
+          "title": "NIST：AI 600-1 Generative Artificial Intelligence Profile（英語・PDF）",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "s14-02-q2",
+      "sectionId": "s14-02",
+      "question": "画像や映像が本物かどうかを確かめる方法として、適切なものはどれか。",
+      "choices": [
+        "見た目が自然であれば、本物だと判断する",
+        "AIが作ったという目印が無ければ、本物だと判断する",
+        "多くの人が共有していれば、本物だと判断する",
+        "だれが、どこで発信したのかという、出どころを確かめる"
+      ],
+      "answer": 3,
+      "explanation": "見た目の自然さでは見分けにくくなっています。目印が無いことも、本物の証明にはなりません。出どころを確かめます。",
+      "sources": [
+        {
+          "title": "C2PA：Coalition for Content Provenance and Authenticity（英語）",
+          "url": "https://c2pa.org/"
+        }
+      ]
+    },
+    {
+      "id": "s14-03-q1",
+      "sectionId": "s14-03",
+      "question": "生成AIで作ったものの利用について、適切なものはどれか。",
+      "choices": [
+        "AIが作ったものなので、どう使っても利用者に責任はない",
+        "既存の作品によく似たものを公開・販売すると、権利の問題になることがある",
+        "特定の作家の名前を挙げて作らせたものは、自由に販売できる",
+        "著作権の扱いは、世界中で同じに決まっている"
+      ],
+      "answer": 1,
+      "explanation": "生成したものが既存の作品によく似ている場合、公開や販売は権利の問題になることがあります。扱いは国や場面によって違います。",
+      "sources": [
+        {
+          "title": "文化庁：AIと著作権について",
+          "url": "https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html"
+        },
+        {
+          "title": "文化庁：「AIと著作権に関する考え方について」【概要】（PDF）",
+          "url": "https://www.bunka.go.jp/seisaku/bunkashingikai/chosakuken/pdf/94057901_01.pdf"
+        }
+      ]
+    },
+    {
+      "id": "s14-03-q2",
+      "sectionId": "s14-03",
+      "question": "生成AIのサービスに情報を入力するときの注意として、適切なものはどれか。",
+      "choices": [
+        "入力した内容は、どのサービスでもすぐに消えるので、何を入れてもよい",
+        "仕事の資料は、どんなものでも入力してよい",
+        "個人情報や仕事上の秘密は、入力する前に、決まりと設定を確かめる",
+        "パスワードは、短いものなら入力してよい"
+      ],
+      "answer": 2,
+      "explanation": "入力の保存や学習への利用は、サービスと設定によって違います。個人情報や秘密は、入力する前に決まりと設定を確かめます。",
+      "sources": [
+        {
+          "title": "総務省・経済産業省：AI事業者ガイドライン",
+          "url": "https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/20240419_report.html"
+        },
+        {
+          "title": "文化庁：「AIと著作権に関する考え方について」【概要】（PDF）",
+          "url": "https://www.bunka.go.jp/seisaku/bunkashingikai/chosakuken/pdf/94057901_01.pdf"
+        }
+      ]
+    },
+    {
+      "id": "s14-04-q1",
+      "sectionId": "s14-04",
+      "question": "生成AIを使う側の基本として、適切なものはどれか。",
+      "choices": [
+        "出力を確かめ、入力に気をつけ、最後は自分で判断する",
+        "出力は提供者が検査しているので、そのまま使う",
+        "誤りがあった場合の責任は、すべてモデルにある",
+        "新しいモデルであれば、確かめる必要はない"
+      ],
+      "answer": 0,
+      "explanation": "使う側の基本は、出力を確かめること、入力する情報に気をつけること、最後は自分で判断して責任を持つことです。",
+      "sources": [
+        {
+          "title": "NIST：AI Risk Management Framework（英語）",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        }
+      ]
+    },
+    {
+      "id": "s14-04-q2",
+      "sectionId": "s14-04",
+      "question": "生成AIのしくみのまとめとして、適切なものはどれか。",
+      "choices": [
+        "事実を保存した表から、正しい答えを取り出して返すしくみ",
+        "人が書いた規則を、順番に当てはめて答えを出すしくみ",
+        "利用者との会話から、その場で学習して賢くなるしくみ",
+        "データから学んだ傾向に沿って、もっともらしいものを少しずつ作り出すしくみ"
+      ],
+      "answer": 3,
+      "explanation": "生成AIは、情報を数の並びに変え、データから傾向を学び、その傾向に沿ってもっともらしいものを作ります。そのため、得意なことと、誤りの両方が生じます。",
+      "sources": [
+        {
+          "title": "総務省・経済産業省：AI事業者ガイドライン",
+          "url": "https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/20240419_report.html"
+        }
+      ]
+    }
+  ]
+}

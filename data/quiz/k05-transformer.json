@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "k05",
+  "questions": [
+    {
+      "id": "k05-01-q1",
+      "sectionId": "k05-01",
+      "question": "Transformer の説明として、適切なものはどれか。",
+      "choices": [
+        "文章をトークンに分けるための、語彙の作り方",
+        "次のトークンを選ぶときの、ばらつきの設定",
+        "学習に使う文章を集めるための、検索のしくみ",
+        "現在の LLM のほとんどが土台にしている、ニューラルネットワークの構造"
+      ],
+      "answer": 3,
+      "explanation": "Transformer は2017年に発表されたニューラルネットワークの構造で、現在の LLM のほとんどがこれを土台にしています。",
+      "sources": [
+        {
+          "title": "Vaswani ほか「Attention Is All You Need」（2017年・英語）",
+          "url": "https://arxiv.org/abs/1706.03762"
+        }
+      ]
+    },
+    {
+      "id": "k05-01-q2",
+      "sectionId": "k05-01",
+      "question": "Transformer が、それまでの「1語ずつ順番に処理する方法」と比べて優れている点はどれか。",
+      "choices": [
+        "すべてのトークンを同時に見て、離れた言葉の関係も直接計算できる",
+        "パラメータを使わずに、文章を処理できる",
+        "学習をしなくても、文章の意味を理解できる",
+        "トークンに分けずに、文字のまま処理できる"
+      ],
+      "answer": 0,
+      "explanation": "Transformer は、すべてのトークンを同時に見て、言葉どうしの関係を直接計算します。計算を同時に進めやすく、大規模な学習にも向いています。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：LLMs: What's a large language model?（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+        }
+      ]
+    },
+    {
+      "id": "k05-02-q1",
+      "sectionId": "k05-02",
+      "question": "注意機構が計算しているものはどれか。",
+      "choices": [
+        "それぞれのトークンが、学習データに出てきた回数",
+        "それぞれのトークンが、ほかのどのトークンをどれだけ参考にするか",
+        "それぞれのトークンを、何文字に分けるか",
+        "それぞれのトークンを、どの言語に翻訳するか"
+      ],
+      "answer": 1,
+      "explanation": "注意機構は、それぞれのトークンについて、ほかのトークンを参考にする度合い（重み）を計算し、重みに応じて情報を取り込みます。",
+      "sources": [
+        {
+          "title": "Vaswani ほか「Attention Is All You Need」（2017年・英語）",
+          "url": "https://arxiv.org/abs/1706.03762"
+        }
+      ]
+    },
+    {
+      "id": "k05-02-q2",
+      "sectionId": "k05-02",
+      "question": "注意機構の重みの付け方は、どのようにして決まるか。",
+      "choices": [
+        "文法の規則をもとに、人が1つずつ設定する",
+        "トークンの番号が近いほど、大きくなるように決める",
+        "次のトークンを上手に予測できるように、学習で身につく",
+        "利用者が、質問のたびに指定する"
+      ],
+      "answer": 2,
+      "explanation": "重みの付け方は、人が規則を書いたものではなく、学習の結果として身についたものです。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：LLMs: What's a large language model?（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+        }
+      ]
+    },
+    {
+      "id": "k05-02-q3",
+      "sectionId": "k05-02",
+      "question": "文章を生成する LLM で、あるトークンが注意機構で参考にできるのはどれか。",
+      "choices": [
+        "文章の中の、すべてのトークン",
+        "自分より後ろにあるトークンだけ",
+        "自分より前にあるトークン",
+        "学習データの中の、同じトークン"
+      ],
+      "answer": 2,
+      "explanation": "生成するときは、まだ書かれていない先の言葉を見ることはできません。それぞれのトークンは、自分より前にあるトークンを参考にします。",
+      "sources": [
+        {
+          "title": "Vaswani ほか「Attention Is All You Need」（2017年・英語）",
+          "url": "https://arxiv.org/abs/1706.03762"
+        }
+      ]
+    },
+    {
+      "id": "k05-03-q1",
+      "sectionId": "k05-03",
+      "question": "Transformer の1つの層を構成する組として、適切なものはどれか。",
+      "choices": [
+        "トークナイザーと、語彙",
+        "注意機構と、小さなニューラルネットワーク",
+        "学習データと、損失",
+        "温度と、サンプリング"
+      ],
+      "answer": 1,
+      "explanation": "1つの層は、ほかのトークンの情報を集める注意機構と、集めた情報をもとにベクトルを作り変える小さなニューラルネットワークでできています。",
+      "sources": [
+        {
+          "title": "Vaswani ほか「Attention Is All You Need」（2017年・英語）",
+          "url": "https://arxiv.org/abs/1706.03762"
+        }
+      ]
+    },
+    {
+      "id": "k05-03-q2",
+      "sectionId": "k05-03",
+      "question": "1つの層の中で、複数の注意を並行して行う（マルチヘッド注意）理由として、適切なものはどれか。",
+      "choices": [
+        "同じ計算を何度も行って、計算の誤りを見つけるため",
+        "注意の数だけ、出力する文章の候補を作るため",
+        "入力の文章を、複数の言語に同時に翻訳するため",
+        "言葉どうしの、違う観点の関係を同時にとらえるため"
+      ],
+      "answer": 3,
+      "explanation": "言葉どうしの関係には、指し示す関係、主語と述語など、いろいろな種類があります。複数の注意を並行させて、違う観点を同時にとらえます。",
+      "sources": [
+        {
+          "title": "Vaswani ほか「Attention Is All You Need」（2017年・英語）",
+          "url": "https://arxiv.org/abs/1706.03762"
+        }
+      ]
+    },
+    {
+      "id": "k05-04-q1",
+      "sectionId": "k05-04",
+      "question": "LLM が次のトークンを予測するまでの順序として、正しいものはどれか。",
+      "choices": [
+        "トークンに分ける → 埋め込み＋位置 → Transformer の層 → 点数を確率に直して選ぶ",
+        "埋め込み＋位置 → トークンに分ける → 点数を確率に直して選ぶ → Transformer の層",
+        "Transformer の層 → トークンに分ける → 埋め込み＋位置 → 点数を確率に直して選ぶ",
+        "点数を確率に直して選ぶ → Transformer の層 → 埋め込み＋位置 → トークンに分ける"
+      ],
+      "answer": 0,
+      "explanation": "文章をトークンにし、埋め込みと位置でベクトルにし、Transformer の層で文脈を取り込み、最後に点数を確率に直して1つ選びます。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：LLMs: What's a large language model?（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers"
+        }
+      ]
+    }
+  ]
+}

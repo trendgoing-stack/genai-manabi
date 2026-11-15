@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "u10",
+  "questions": [
+    {
+      "id": "u10-01-q1",
+      "sectionId": "u10-01",
+      "question": "RAG（検索拡張生成）の説明として、適切なものはどれか。",
+      "choices": [
+        "新しい資料が出るたびに、モデルを学習し直す方法",
+        "モデルのパラメータを、質問に合わせて書き換える方法",
+        "質問に関係する資料を探して、入力に足してから、応答を生成する方法",
+        "応答の文章を、検索しやすい形に書き直す方法"
+      ],
+      "answer": 2,
+      "explanation": "RAG は、関係する資料を探し（検索）、入力に足して（拡張）、応答を作る（生成）方法です。モデルを学習し直す必要はありません。",
+      "sources": [
+        {
+          "title": "Lewis ほか「Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks」（2020年・英語）",
+          "url": "https://arxiv.org/abs/2005.11401"
+        }
+      ]
+    },
+    {
+      "id": "u10-01-q2",
+      "sectionId": "u10-01",
+      "question": "モデルが知らない社内の資料について答えさせたいとき、学習し直す方法と比べた「資料を入力に足す方法」の特徴はどれか。",
+      "choices": [
+        "手軽で、資料の入れ替えが簡単である",
+        "一度渡せば、モデルが資料を永久に覚える",
+        "モデルのパラメータの数が増える",
+        "資料の量に、まったく制限がない"
+      ],
+      "answer": 0,
+      "explanation": "資料を入力に足す方法は、学習し直す方法に比べて手軽で、資料の入れ替えも簡単です。ただし、窓に入る量には限りがあります。",
+      "sources": [
+        {
+          "title": "Lewis ほか「Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks」（2020年・英語）",
+          "url": "https://arxiv.org/abs/2005.11401"
+        }
+      ]
+    },
+    {
+      "id": "u10-02-q1",
+      "sectionId": "u10-02",
+      "question": "RAG の準備の段階で行うこととして、適切なものはどれか。",
+      "choices": [
+        "資料を、モデルのパラメータに書き込む",
+        "資料を小分けにして、それぞれを埋め込みのベクトルにして保存する",
+        "資料の中の言葉を、モデルの語彙に追加する",
+        "資料を使って、モデルの温度を調整する"
+      ],
+      "answer": 1,
+      "explanation": "準備では、資料を小さなまとまり（チャンク）に分け、それぞれを埋め込みのベクトルにして保存しておきます。",
+      "sources": [
+        {
+          "title": "Lewis ほか「Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks」（2020年・英語）",
+          "url": "https://arxiv.org/abs/2005.11401"
+        }
+      ]
+    },
+    {
+      "id": "u10-02-q2",
+      "sectionId": "u10-02",
+      "question": "RAG で、質問に関係する資料を探すときに使っている性質はどれか。",
+      "choices": [
+        "番号が近いトークンは、意味も近い",
+        "長い文章ほど、内容が正確である",
+        "新しい資料ほど、確率が高くなる",
+        "意味が近い文章は、埋め込みのベクトルも近い"
+      ],
+      "answer": 3,
+      "explanation": "質問と資料をそれぞれ埋め込みのベクトルにして、近いものを探します。「意味が近いものは、ベクトルが近い」という性質を使っています。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Embeddings（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/embeddings"
+        }
+      ]
+    },
+    {
+      "id": "u10-03-q1",
+      "sectionId": "u10-03",
+      "question": "埋め込みを使う「意味での検索」の強みはどれか。",
+      "choices": [
+        "質問と資料で言葉が違っていても、意味が近ければ見つけられる",
+        "品番や型番のように、文字が1つ違うものを確実に区別できる",
+        "資料の誤りを、自動で直せる",
+        "検索しなくても、答えが分かる"
+      ],
+      "answer": 0,
+      "explanation": "意味での検索は、ベクトルの近さで探すので、言い換えに強いのが特徴です。文字の一致が大事な検索は、キーワードでの検索が得意です。",
+      "sources": [
+        {
+          "title": "Google Machine Learning Crash Course：Embeddings（英語）",
+          "url": "https://developers.google.com/machine-learning/crash-course/embeddings"
+        },
+        {
+          "title": "Anthropic：Contextual Retrieval（英語）",
+          "url": "https://www.anthropic.com/news/contextual-retrieval"
+        }
+      ]
+    },
+    {
+      "id": "u10-03-q2",
+      "sectionId": "u10-03",
+      "question": "「A-1042 の在庫は？」のように、品番で探したいときに向いている検索はどれか。",
+      "choices": [
+        "意味での検索。品番は意味が近いものが多いから",
+        "どちらの検索も使わず、モデルの知識で答える",
+        "キーワードでの検索。文字がぴったり一致するものを探せるから",
+        "意味での検索。品番は言い換えが多いから"
+      ],
+      "answer": 2,
+      "explanation": "品番のように、文字がぴったり一致することが大事な場合は、キーワードでの検索が向いています。",
+      "sources": [
+        {
+          "title": "Lewis ほか「Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks」（2020年・英語）",
+          "url": "https://arxiv.org/abs/2005.11401"
+        },
+        {
+          "title": "Anthropic：Contextual Retrieval（英語）",
+          "url": "https://www.anthropic.com/news/contextual-retrieval"
+        }
+      ]
+    },
+    {
+      "id": "u10-04-q1",
+      "sectionId": "u10-04",
+      "question": "RAG を使っても誤りが起こる理由として、適切でないものはどれか。",
+      "choices": [
+        "検索で、関係する資料が見つからないことがある",
+        "資料そのものが、誤っていたり古かったりすることがある",
+        "モデルが、資料を読み違えることがある",
+        "資料を渡すと、モデルのパラメータが壊れることがある"
+      ],
+      "answer": 3,
+      "explanation": "検索の外れ、資料の誤り、読み違えは、どれも誤りの原因になります。資料を渡しても、モデルのパラメータは変わりません。",
+      "sources": [
+        {
+          "title": "Lewis ほか「Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks」（2020年・英語）",
+          "url": "https://arxiv.org/abs/2005.11401"
+        },
+        {
+          "title": "Anthropic：Contextual Retrieval（英語）",
+          "url": "https://www.anthropic.com/news/contextual-retrieval"
+        }
+      ]
+    },
+    {
+      "id": "u10-04-q2",
+      "sectionId": "u10-04",
+      "question": "RAG を使った応答に出典が示されたときの行動として、適切なものはどれか。",
+      "choices": [
+        "出典が示されていれば、内容は正しいと考える",
+        "出典を開いて、本当にそう書かれているかを確かめる",
+        "出典の数が多い応答だけを信じる",
+        "出典は読まずに、同じ質問をくり返す"
+      ],
+      "answer": 1,
+      "explanation": "資料を渡しても、読み違えや付け足しは起こりえます。出典を開いて、本当にそう書かれているかを確かめることが大切です。",
+      "sources": [
+        {
+          "title": "Wikipedia：ハルシネーション (人工知能)",
+          "url": "https://ja.wikipedia.org/wiki/ハルシネーション_(人工知能)"
+        },
+        {
+          "title": "Anthropic：Contextual Retrieval（英語）",
+          "url": "https://www.anthropic.com/news/contextual-retrieval"
+        }
+      ]
+    }
+  ]
+}
