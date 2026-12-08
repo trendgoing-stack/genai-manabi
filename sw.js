@@ -1,7 +1,7 @@
 // Service Worker：アプリ本体と data/ の全 JSON をキャッシュファーストで返す（初回の読み込みの後は完全にオフラインで動く）。
 // アプリのコードやデータを更新したら、必ず VERSION を上げる（data/meta.json の dataVersion と同じ値にする）。
 // JS や CSS のファイルを足したら APP_SHELL にも足す（node tools/validate.mjs が抜けを検出する）。
-const VERSION = '2026.11.15-7';
+const VERSION = '2026.12.08-1';
 const CACHE = `genaimanabi-${VERSION}`;
 
 const APP_SHELL = [
@@ -104,9 +104,10 @@ self.addEventListener('fetch', (event) => {
     (async () => {
       const cache = await caches.open(CACHE);
       const hit = await cache.match(req, { ignoreSearch: true });
-      if (hit) return hit;
+      // Cloudflare は /index.html を / へ転送する。転送された応答はページ表示に使えない（ブラウザがエラーにする）
+      if (hit && !(req.mode === 'navigate' && hit.redirected)) return hit;
       if (req.mode === 'navigate') {
-        const shell = await cache.match('index.html');
+        const shell = await cache.match('./');
         if (shell) return shell;
       }
       return fetch(req);
