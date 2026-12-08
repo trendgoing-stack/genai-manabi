@@ -52,7 +52,7 @@ node tools/validate.mjs
 2. JS や CSS のファイルを足したら、`sw.js` の `APP_SHELL` にも足す
 3. **バージョンを上げる**：`data/meta.json` の `dataVersion` と `sw.js` の `VERSION` を同じ値にする（`YYYY.MM.DD-n`）。データだけを変えたときも両方を上げる
 4. `node tools/validate.mjs` を通す
-5. コミットして `main` に push する。GitHub Pages に反映され、アプリを開くと「更新があります（タップで再読み込み）」が出る（クイズの出題中は出ない）
+5. コミットして `main` に push する。Cloudflare に反映され、アプリを開くと「更新があります（タップで再読み込み）」が出る（クイズの出題中は出ない）
 
 ### 内容の照合
 

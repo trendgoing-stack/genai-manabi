@@ -1,6 +1,6 @@
 # TESTING.md — 実機確認のチェックリスト
 
-パソコンのブラウザと、iPhone（Safari、ホーム画面に追加したアプリ）で確かめる。iPhone では、公開URL（https://trendgoing-stack.github.io/genai-manabi/）を開いて確かめる。
+パソコンのブラウザと、iPhone（Safari、ホーム画面に追加したアプリ）で確かめる。iPhone では、公開URL（https://genai-manabi.trend-going.workers.dev/）を開いて確かめる。
 
 結果は、項目の頭に ○／× を書き、× は起きたことを1行で添える。
 

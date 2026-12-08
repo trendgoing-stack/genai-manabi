@@ -13,7 +13,7 @@
 | 実機確認（TESTING.md） | **未実施（ユーザーの確認待ち）** |
 | 公開（GitHub のリポジトリと GitHub Pages） | 完了（2026-11-15） |
 
-- リポジトリ：https://github.com/trendgoing-stack/genai-manabi （公開・main）。GitHub Pages：https://trendgoing-stack.github.io/genai-manabi/
+- リポジトリ：https://github.com/trendgoing-stack/genai-manabi （公開・main）。公開先（Cloudflare Workers。2026-12-08 に GitHub Pages から移行）：https://genai-manabi.trend-going.workers.dev/
 
 ## 1. できているもの
 
